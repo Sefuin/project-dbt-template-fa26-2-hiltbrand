@@ -2875,3 +2875,2385 @@ having count(*) > 1
 [0m03:57:38.561688 [debug] [Dummy-1   ]: Resource report: {"command_name": "test", "command_success": false, "command_wall_clock_time": 7.009236, "process_in_blocks": "0", "process_kernel_time": 0.87, "process_mem_max_rss": "435016", "process_out_blocks": "0", "process_user_time": 5.09}
 [0m03:57:38.562439 [debug] [Dummy-1   ]: Command `cli test` failed at 03:57:38.562139 after 7.01 seconds
 [0m03:57:38.563156 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 07:06:46.487833 | 049fed0e-0491-4383-aa29-0922d273d099 ==============================
+[0m07:06:46.487833 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m07:06:46.488808 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'version_check': 'True', 'fail_fast': 'False', 'log_path': '/tmp/dbt/logs', 'debug': 'False', 'profiles_dir': '/tmp/dbt_effective_profiles_ipcj0klh', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'invocation_command': 'dbt ', 'log_format': 'default', 'introspect': 'True', 'target_path': 'None', 'static_parser': 'True', 'send_anonymous_usage_stats': 'False'}
+[0m07:06:46.684281 [info ] [Dummy-1   ]: State adapter: dbt-state v0.0.0 is disabled
+[0m07:06:46.775582 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m07:06:47.321200 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m07:06:47.605327 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m07:06:47.606001 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m07:06:47.753652 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:06:47.756148 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:06:47.820163 [info ] [Dummy-1   ]: Found 12 models, 27 data tests, 3 sources, 477 macros
+[0m07:06:47.823644 [info ] [Dummy-1   ]: 
+[0m07:06:47.824227 [info ] [Dummy-1   ]: Concurrency: 1 threads (target='dev')
+[0m07:06:47.824719 [info ] [Dummy-1   ]: 
+[0m07:06:47.825552 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m07:06:47.833094 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_PROJECT_DB_STAGING'
+[0m07:06:47.944469 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:06:47.945157 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m07:06:47.945661 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m07:06:48.355469 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.410 seconds
+[0m07:06:48.360172 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:06:48.360781 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+show objects in PROJECT_DB.STAGING
+    limit 10000
+    
+;
+[0m07:06:48.537048 [debug] [ThreadPool]: SQL status: SUCCESS 95 in 0.176 seconds
+[0m07:06:48.541936 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:06:48.542586 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m07:06:48.603450 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.060 seconds
+[0m07:06:48.639315 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:06:48.639959 [info ] [Thread-2 (]: 1 of 27 START test not_null_raw_news_ID ........................................ [RUN]
+[0m07:06:48.640965 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_PROJECT_DB_STAGING, now test.itm327.not_null_raw_news_ID.a382e984e6)
+[0m07:06:48.641549 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:06:48.659941 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:06:48.660882 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:06:48.684395 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:06:48.685750 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:06:48.686339 [debug] [Thread-2 (]: On test.itm327.not_null_raw_news_ID.a382e984e6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_news_ID.a382e984e6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select ID
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:48.846955 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.160 seconds
+[0m07:06:48.856324 [info ] [Thread-2 (]: 1 of 27 PASS not_null_raw_news_ID .............................................. [[32mPASS[0m in 0.22s]
+[0m07:06:48.857298 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:06:48.857933 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:06:48.858614 [info ] [Thread-2 (]: 2 of 27 START test not_null_raw_stocks_SYMBOL .................................. [RUN]
+[0m07:06:48.859284 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_news_ID.a382e984e6, now test.itm327.not_null_raw_stocks_SYMBOL.c136f73248)
+[0m07:06:48.859777 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:06:48.865964 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:06:48.866769 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:06:48.870572 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:06:48.871679 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:06:48.872183 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_SYMBOL.c136f73248: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.007079 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.134 seconds
+[0m07:06:49.009593 [info ] [Thread-2 (]: 2 of 27 PASS not_null_raw_stocks_SYMBOL ........................................ [[32mPASS[0m in 0.15s]
+[0m07:06:49.010380 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:06:49.010993 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:06:49.011618 [info ] [Thread-2 (]: 3 of 27 START test not_null_raw_stocks_TRADE_DATE .............................. [RUN]
+[0m07:06:49.012259 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_SYMBOL.c136f73248, now test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee)
+[0m07:06:49.012827 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:06:49.018577 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:06:49.019361 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:06:49.024384 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:06:49.025561 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:06:49.026088 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select TRADE_DATE
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where TRADE_DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.106164 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.079 seconds
+[0m07:06:49.108498 [info ] [Thread-2 (]: 3 of 27 PASS not_null_raw_stocks_TRADE_DATE .................................... [[32mPASS[0m in 0.10s]
+[0m07:06:49.109394 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:06:49.110046 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:06:49.110803 [info ] [Thread-2 (]: 4 of 27 START test not_null_raw_weather_CITY ................................... [RUN]
+[0m07:06:49.111505 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee, now test.itm327.not_null_raw_weather_CITY.aaf5d3c78f)
+[0m07:06:49.111997 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:06:49.118328 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:06:49.119215 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:06:49.123053 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:06:49.124195 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:06:49.124808 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_CITY.aaf5d3c78f: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.234491 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.109 seconds
+[0m07:06:49.236975 [info ] [Thread-2 (]: 4 of 27 PASS not_null_raw_weather_CITY ......................................... [[32mPASS[0m in 0.13s]
+[0m07:06:49.237817 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:06:49.238480 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:06:49.239132 [info ] [Thread-2 (]: 5 of 27 START test not_null_raw_weather_DATE ................................... [RUN]
+[0m07:06:49.239789 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_CITY.aaf5d3c78f, now test.itm327.not_null_raw_weather_DATE.2b06886be0)
+[0m07:06:49.240281 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:06:49.246234 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:06:49.247041 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:06:49.250986 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:06:49.252142 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:06:49.252790 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_DATE.2b06886be0: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_DATE.2b06886be0"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.324031 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.071 seconds
+[0m07:06:49.326616 [info ] [Thread-2 (]: 5 of 27 PASS not_null_raw_weather_DATE ......................................... [[32mPASS[0m in 0.09s]
+[0m07:06:49.327373 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:06:49.327970 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:06:49.328622 [info ] [Thread-2 (]: 6 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE  [RUN]
+[0m07:06:49.329378 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_DATE.2b06886be0, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393)
+[0m07:06:49.329877 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:06:49.338151 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"
+[0m07:06:49.338982 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:06:49.342910 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"
+[0m07:06:49.344065 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"
+[0m07:06:49.344828 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where CLOSE is not null and CLOSE <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.405608 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.060 seconds
+[0m07:06:49.407944 [info ] [Thread-2 (]: 6 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE  [[32mPASS[0m in 0.08s]
+[0m07:06:49.408829 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:06:49.409482 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:06:49.410157 [info ] [Thread-2 (]: 7 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH  [RUN]
+[0m07:06:49.410851 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa)
+[0m07:06:49.411361 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:06:49.417332 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"
+[0m07:06:49.418144 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:06:49.421994 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"
+[0m07:06:49.423132 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"
+[0m07:06:49.423681 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where HIGH is not null and HIGH <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.486873 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.062 seconds
+[0m07:06:49.489264 [info ] [Thread-2 (]: 7 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH  [[32mPASS[0m in 0.08s]
+[0m07:06:49.490094 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:06:49.490733 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:06:49.491413 [info ] [Thread-2 (]: 8 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW  [RUN]
+[0m07:06:49.492076 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1)
+[0m07:06:49.492561 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:06:49.498830 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"
+[0m07:06:49.499696 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:06:49.505322 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"
+[0m07:06:49.506559 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"
+[0m07:06:49.507129 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where LOW is not null and LOW <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.579504 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.071 seconds
+[0m07:06:49.581857 [info ] [Thread-2 (]: 8 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW . [[32mPASS[0m in 0.09s]
+[0m07:06:49.582644 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:06:49.583239 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:06:49.583864 [info ] [Thread-2 (]: 9 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN  [RUN]
+[0m07:06:49.584465 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5)
+[0m07:06:49.585054 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:06:49.590687 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"
+[0m07:06:49.591485 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:06:49.595187 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"
+[0m07:06:49.596284 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"
+[0m07:06:49.596882 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where OPEN is not null and OPEN <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.659213 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.062 seconds
+[0m07:06:49.661587 [info ] [Thread-2 (]: 9 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN  [[32mPASS[0m in 0.08s]
+[0m07:06:49.662369 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:06:49.662975 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:06:49.663616 [info ] [Thread-2 (]: 10 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME  [RUN]
+[0m07:06:49.664279 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375)
+[0m07:06:49.664840 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:06:49.670764 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"
+[0m07:06:49.671568 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:06:49.675495 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"
+[0m07:06:49.676643 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"
+[0m07:06:49.678847 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where VOLUME is not null and VOLUME <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.743083 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.064 seconds
+[0m07:06:49.745499 [error] [Thread-2 (]: 10 of 27 FAIL 1 source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME  [[31mFAIL 1[0m in 0.08s]
+[0m07:06:49.746289 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:06:49.746872 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:06:49.747489 [info ] [Thread-2 (]: 11 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_ .. [RUN]
+[0m07:06:49.748126 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127)
+[0m07:06:49.748633 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:06:49.754500 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"
+[0m07:06:49.755307 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:06:49.759213 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"
+[0m07:06:49.760310 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"
+[0m07:06:49.761069 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "headline"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "headline" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.818979 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.057 seconds
+[0m07:06:49.821377 [info ] [Thread-2 (]: 11 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_ ........ [[32mPASS[0m in 0.07s]
+[0m07:06:49.822209 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:06:49.822816 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:06:49.823430 [info ] [Thread-2 (]: 12 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_ ........ [RUN]
+[0m07:06:49.824117 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598)
+[0m07:06:49.824656 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:06:49.830500 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"
+[0m07:06:49.831325 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:06:49.835338 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"
+[0m07:06:49.836464 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"
+[0m07:06:49.837089 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "id"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "id" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.895565 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.058 seconds
+[0m07:06:49.897867 [info ] [Thread-2 (]: 12 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_ .............. [[32mPASS[0m in 0.07s]
+[0m07:06:49.898669 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:06:49.899292 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:06:49.899934 [info ] [Thread-2 (]: 13 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_  [RUN]
+[0m07:06:49.900567 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38)
+[0m07:06:49.901139 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:06:49.908341 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"
+[0m07:06:49.909252 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:06:49.913287 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"
+[0m07:06:49.914404 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"
+[0m07:06:49.914936 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "published_at"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "published_at" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:49.977814 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.062 seconds
+[0m07:06:49.980157 [info ] [Thread-2 (]: 13 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_ .... [[32mPASS[0m in 0.08s]
+[0m07:06:49.981039 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:06:49.981676 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:06:49.982327 [info ] [Thread-2 (]: 14 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_ ... [RUN]
+[0m07:06:49.983005 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211)
+[0m07:06:49.983500 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:06:49.989301 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"
+[0m07:06:49.990158 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:06:49.994146 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"
+[0m07:06:49.995264 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"
+[0m07:06:49.995808 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "related"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "related" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.078200 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.082 seconds
+[0m07:06:50.080471 [info ] [Thread-2 (]: 14 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_ ......... [[32mPASS[0m in 0.10s]
+[0m07:06:50.081455 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:06:50.082105 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:06:50.082816 [info ] [Thread-2 (]: 15 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE .. [RUN]
+[0m07:06:50.083581 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515)
+[0m07:06:50.084165 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:06:50.090226 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"
+[0m07:06:50.091050 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:06:50.096879 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"
+[0m07:06:50.098081 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"
+[0m07:06:50.098686 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CLOSE
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where CLOSE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.189481 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.090 seconds
+[0m07:06:50.191739 [info ] [Thread-2 (]: 15 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE ........ [[32mPASS[0m in 0.11s]
+[0m07:06:50.192521 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:06:50.193171 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:06:50.193757 [info ] [Thread-2 (]: 16 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME  [RUN]
+[0m07:06:50.194370 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2)
+[0m07:06:50.194838 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:06:50.200264 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"
+[0m07:06:50.201048 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:06:50.204779 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"
+[0m07:06:50.205840 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"
+[0m07:06:50.206415 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATETIME
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where DATETIME is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.267168 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.060 seconds
+[0m07:06:50.269508 [info ] [Thread-2 (]: 16 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME ..... [[32mPASS[0m in 0.08s]
+[0m07:06:50.270266 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:06:50.270844 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:06:50.271587 [info ] [Thread-2 (]: 17 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH ... [RUN]
+[0m07:06:50.272289 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161)
+[0m07:06:50.272862 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:06:50.278612 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"
+[0m07:06:50.279471 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:06:50.283338 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"
+[0m07:06:50.284477 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"
+[0m07:06:50.285104 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select HIGH
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where HIGH is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.339103 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.053 seconds
+[0m07:06:50.341432 [info ] [Thread-2 (]: 17 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH ......... [[32mPASS[0m in 0.07s]
+[0m07:06:50.342277 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:06:50.342870 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:06:50.343506 [info ] [Thread-2 (]: 18 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW .... [RUN]
+[0m07:06:50.344126 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171)
+[0m07:06:50.344623 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:06:50.352073 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"
+[0m07:06:50.352944 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:06:50.356788 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"
+[0m07:06:50.357926 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"
+[0m07:06:50.358488 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select LOW
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where LOW is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.412343 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.053 seconds
+[0m07:06:50.414660 [info ] [Thread-2 (]: 18 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW .......... [[32mPASS[0m in 0.07s]
+[0m07:06:50.415458 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:06:50.416071 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:06:50.416788 [info ] [Thread-2 (]: 19 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN ... [RUN]
+[0m07:06:50.417441 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2)
+[0m07:06:50.417934 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:06:50.423528 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"
+[0m07:06:50.424296 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:06:50.428075 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"
+[0m07:06:50.429245 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"
+[0m07:06:50.429766 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select OPEN
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where OPEN is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.486305 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.056 seconds
+[0m07:06:50.488516 [info ] [Thread-2 (]: 19 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN ......... [[32mPASS[0m in 0.07s]
+[0m07:06:50.489379 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:06:50.490014 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:06:50.490682 [info ] [Thread-2 (]: 20 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL . [RUN]
+[0m07:06:50.491358 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf)
+[0m07:06:50.491890 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:06:50.499420 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"
+[0m07:06:50.500238 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:06:50.503988 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"
+[0m07:06:50.505248 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"
+[0m07:06:50.505831 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.560425 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.054 seconds
+[0m07:06:50.562917 [info ] [Thread-2 (]: 20 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL ....... [[32mPASS[0m in 0.07s]
+[0m07:06:50.563768 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:06:50.564398 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:06:50.565132 [info ] [Thread-2 (]: 21 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME . [RUN]
+[0m07:06:50.565814 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e)
+[0m07:06:50.566352 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:06:50.572418 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"
+[0m07:06:50.573324 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:06:50.577185 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"
+[0m07:06:50.578675 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"
+[0m07:06:50.579305 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select VOLUME
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where VOLUME is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.632417 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.052 seconds
+[0m07:06:50.634801 [info ] [Thread-2 (]: 21 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME ....... [[32mPASS[0m in 0.07s]
+[0m07:06:50.635578 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:06:50.636203 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:06:50.636904 [info ] [Thread-2 (]: 22 of 27 START test source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_ ....... [RUN]
+[0m07:06:50.637571 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e, now test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160)
+[0m07:06:50.638081 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:06:50.644105 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"
+[0m07:06:50.644995 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:06:50.650487 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"
+[0m07:06:50.651603 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"
+[0m07:06:50.652135 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "city"
+from PROJECT_DB.RAW.WEATHER_ABRAHAM_A
+where "city" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.710734 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.058 seconds
+[0m07:06:50.713096 [info ] [Thread-2 (]: 22 of 27 PASS source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_ ............. [[32mPASS[0m in 0.08s]
+[0m07:06:50.713876 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:06:50.714488 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:06:50.715096 [info ] [Thread-2 (]: 23 of 27 START test source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_ ....... [RUN]
+[0m07:06:50.715768 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160, now test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2)
+[0m07:06:50.716260 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:06:50.722458 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"
+[0m07:06:50.723271 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:06:50.727079 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"
+[0m07:06:50.728183 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"
+[0m07:06:50.728830 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "date"
+from PROJECT_DB.RAW.WEATHER_ABRAHAM_A
+where "date" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.783659 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.054 seconds
+[0m07:06:50.786033 [info ] [Thread-2 (]: 23 of 27 PASS source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_ ............. [[32mPASS[0m in 0.07s]
+[0m07:06:50.786865 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:06:50.787452 [debug] [Thread-2 (]: Began running node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:06:50.788067 [info ] [Thread-2 (]: 24 of 27 START test source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_ .......... [RUN]
+[0m07:06:50.788766 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2, now test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7)
+[0m07:06:50.789299 [debug] [Thread-2 (]: Began compiling node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:06:50.797458 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"
+[0m07:06:50.798297 [debug] [Thread-2 (]: Began executing node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:06:50.802222 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"
+[0m07:06:50.803431 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"
+[0m07:06:50.803984 [debug] [Thread-2 (]: On test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    "id" as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "id" is not null
+group by "id"
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.858896 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.054 seconds
+[0m07:06:50.861301 [error] [Thread-2 (]: 24 of 27 FAIL 33318 source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_ .......... [[31mFAIL 33318[0m in 0.07s]
+[0m07:06:50.862080 [debug] [Thread-2 (]: Finished running node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:06:50.862670 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:06:50.863273 [info ] [Thread-2 (]: 25 of 27 START test unique_raw_news_ID ......................................... [RUN]
+[0m07:06:50.863876 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7, now test.itm327.unique_raw_news_ID.e6829fe6a1)
+[0m07:06:50.864369 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:06:50.871649 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:06:50.872404 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:06:50.876091 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:06:50.877289 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:06:50.877803 [debug] [Thread-2 (]: On test.itm327.unique_raw_news_ID.e6829fe6a1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_news_ID.e6829fe6a1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    ID as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is not null
+group by ID
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:50.943893 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.065 seconds
+[0m07:06:50.946284 [info ] [Thread-2 (]: 25 of 27 PASS unique_raw_news_ID ............................................... [[32mPASS[0m in 0.08s]
+[0m07:06:50.947110 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:06:50.947738 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:06:50.948414 [info ] [Thread-2 (]: 26 of 27 START test unique_raw_stocks_SYMBOL_TRADE_DATE ........................ [RUN]
+[0m07:06:50.949113 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_news_ID.e6829fe6a1, now test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa)
+[0m07:06:50.949609 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:06:50.955414 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:06:50.956201 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:06:50.959957 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:06:50.961227 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:06:50.961752 [debug] [Thread-2 (]: On test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    SYMBOL || '|' || TRADE_DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL || '|' || TRADE_DATE is not null
+group by SYMBOL || '|' || TRADE_DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:51.032115 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.070 seconds
+[0m07:06:51.034464 [info ] [Thread-2 (]: 26 of 27 PASS unique_raw_stocks_SYMBOL_TRADE_DATE .............................. [[32mPASS[0m in 0.09s]
+[0m07:06:51.035254 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:06:51.035851 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:06:51.036465 [info ] [Thread-2 (]: 27 of 27 START test unique_raw_weather_CITY_DATE ............................... [RUN]
+[0m07:06:51.037178 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa, now test.itm327.unique_raw_weather_CITY_DATE.dcdde17963)
+[0m07:06:51.037674 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:06:51.043324 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:06:51.044095 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:06:51.049669 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:06:51.050957 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:06:51.051527 [debug] [Thread-2 (]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    CITY || '|' || DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY || '|' || DATE is not null
+group by CITY || '|' || DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:06:51.125271 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.073 seconds
+[0m07:06:51.127458 [info ] [Thread-2 (]: 27 of 27 PASS unique_raw_weather_CITY_DATE ..................................... [[32mPASS[0m in 0.09s]
+[0m07:06:51.128186 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:06:51.130935 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m07:06:51.131537 [debug] [Dummy-1   ]: Connection 'test.itm327.unique_raw_weather_CITY_DATE.dcdde17963' was left open.
+[0m07:06:51.132025 [debug] [Dummy-1   ]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: Close
+[0m07:06:51.132598 [info ] [Dummy-1   ]: 
+[0m07:06:51.133204 [info ] [Dummy-1   ]: Finished running 27 data tests in 0 hours 0 minutes and 3.31 seconds (3.31s).
+[0m07:06:51.136916 [debug] [Dummy-1   ]: Command end result
+[0m07:06:51.166476 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:06:51.168581 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:06:51.176907 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m07:06:51.177476 [info ] [Dummy-1   ]: 
+[0m07:06:51.178127 [info ] [Dummy-1   ]: [31mCompleted with 2 errors, 0 partial successes, and 0 warnings:[0m
+[0m07:06:51.178669 [info ] [Dummy-1   ]: 
+[0m07:06:51.179305 [error] [Dummy-1   ]: [31mFailure in test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME (models/staging/__sources.yml)[0m
+[0m07:06:51.179849 [error] [Dummy-1   ]:   Got 1 result, configured to fail if != 0
+[0m07:06:51.180255 [info ] [Dummy-1   ]: 
+[0m07:06:51.180802 [info ] [Dummy-1   ]:   compiled code at target/compiled/itm327/models/staging/__sources.yml/source_is_positive_amount_snow_78cd4b48231857539a3e25fe4b0e8295.sql
+[0m07:06:51.181261 [info ] [Dummy-1   ]: 
+[0m07:06:51.181775 [error] [Dummy-1   ]: [31mFailure in test source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_ (models/staging/__sources.yml)[0m
+[0m07:06:51.182293 [error] [Dummy-1   ]:   Got 33318 results, configured to fail if != 0
+[0m07:06:51.182664 [info ] [Dummy-1   ]: 
+[0m07:06:51.183097 [info ] [Dummy-1   ]:   compiled code at target/compiled/itm327/models/staging/__sources.yml/source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.sql
+[0m07:06:51.183535 [info ] [Dummy-1   ]: 
+[0m07:06:51.183973 [info ] [Dummy-1   ]: Done. PASS=25 WARN=0 ERROR=2 SKIP=0 TOTAL=27
+[0m07:06:51.186090 [debug] [Dummy-1   ]: Resource report: {"command_name": "test", "command_success": false, "command_wall_clock_time": 4.775783, "process_in_blocks": "0", "process_kernel_time": 0.99, "process_mem_max_rss": "455316", "process_out_blocks": "0", "process_user_time": 4.8}
+[0m07:06:51.186775 [debug] [Dummy-1   ]: Command `cli test` failed at 07:06:51.186507 after 4.78 seconds
+[0m07:06:51.187331 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 07:10:41.017687 | 84c6c26c-9b59-4eb8-818f-42c766adc10e ==============================
+[0m07:10:41.017687 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m07:10:41.018599 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'version_check': 'True', 'log_path': '/tmp/dbt/logs', 'fail_fast': 'False', 'profiles_dir': '/tmp/dbt_effective_profiles_0mlfgze6', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'introspect': 'True', 'invocation_command': 'dbt ', 'static_parser': 'True', 'target_path': 'None', 'log_format': 'default', 'send_anonymous_usage_stats': 'False'}
+[0m07:10:41.207606 [info ] [Dummy-1   ]: State adapter: dbt-state v0.0.0 is disabled
+[0m07:10:41.295596 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m07:10:41.827312 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m07:10:42.093323 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m07:10:42.093904 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m07:10:42.233640 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:10:42.235567 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:10:42.292567 [info ] [Dummy-1   ]: Found 12 models, 27 data tests, 3 sources, 477 macros
+[0m07:10:42.295473 [info ] [Dummy-1   ]: 
+[0m07:10:42.296016 [info ] [Dummy-1   ]: Concurrency: 1 threads (target='dev')
+[0m07:10:42.296618 [info ] [Dummy-1   ]: 
+[0m07:10:42.297549 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m07:10:42.304183 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_PROJECT_DB_STAGING'
+[0m07:10:42.409288 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:10:42.409881 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m07:10:42.410436 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m07:10:43.225177 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.815 seconds
+[0m07:10:43.229642 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:10:43.230177 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+show objects in PROJECT_DB.STAGING
+    limit 10000
+    
+;
+[0m07:10:43.392209 [debug] [ThreadPool]: SQL status: SUCCESS 95 in 0.161 seconds
+[0m07:10:43.396448 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:10:43.396928 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m07:10:43.453126 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.056 seconds
+[0m07:10:43.488154 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:10:43.488787 [info ] [Thread-2 (]: 1 of 8 START test not_null_raw_news_ID ......................................... [RUN]
+[0m07:10:43.489444 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_PROJECT_DB_STAGING, now test.itm327.not_null_raw_news_ID.a382e984e6)
+[0m07:10:43.489942 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:10:43.507419 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:10:43.508188 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:10:43.529912 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:10:43.531193 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:10:43.531747 [debug] [Thread-2 (]: On test.itm327.not_null_raw_news_ID.a382e984e6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_news_ID.a382e984e6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select ID
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:43.651478 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.119 seconds
+[0m07:10:43.660498 [info ] [Thread-2 (]: 1 of 8 PASS not_null_raw_news_ID ............................................... [[32mPASS[0m in 0.17s]
+[0m07:10:43.661274 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:10:43.661867 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:10:43.662555 [info ] [Thread-2 (]: 2 of 8 START test not_null_raw_stocks_SYMBOL ................................... [RUN]
+[0m07:10:43.663206 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_news_ID.a382e984e6, now test.itm327.not_null_raw_stocks_SYMBOL.c136f73248)
+[0m07:10:43.663695 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:10:43.668905 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:10:43.669595 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:10:43.673215 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:10:43.674308 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:10:43.674838 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_SYMBOL.c136f73248: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:43.788867 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.113 seconds
+[0m07:10:43.791145 [info ] [Thread-2 (]: 2 of 8 PASS not_null_raw_stocks_SYMBOL ......................................... [[32mPASS[0m in 0.13s]
+[0m07:10:43.791898 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:10:43.792477 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:10:43.793087 [info ] [Thread-2 (]: 3 of 8 START test not_null_raw_stocks_TRADE_DATE ............................... [RUN]
+[0m07:10:43.793679 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_SYMBOL.c136f73248, now test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee)
+[0m07:10:43.794195 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:10:43.799440 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:10:43.800135 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:10:43.803705 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:10:43.804741 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:10:43.805233 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select TRADE_DATE
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where TRADE_DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:43.871224 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.065 seconds
+[0m07:10:43.873432 [info ] [Thread-2 (]: 3 of 8 PASS not_null_raw_stocks_TRADE_DATE ..................................... [[32mPASS[0m in 0.08s]
+[0m07:10:43.874218 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:10:43.874793 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:10:43.875407 [info ] [Thread-2 (]: 4 of 8 START test not_null_raw_weather_CITY .................................... [RUN]
+[0m07:10:43.876009 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee, now test.itm327.not_null_raw_weather_CITY.aaf5d3c78f)
+[0m07:10:43.876470 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:10:43.883139 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:10:43.883843 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:10:43.887277 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:10:43.888281 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:10:43.888786 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_CITY.aaf5d3c78f: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:44.512919 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.623 seconds
+[0m07:10:44.515433 [info ] [Thread-2 (]: 4 of 8 PASS not_null_raw_weather_CITY .......................................... [[32mPASS[0m in 0.64s]
+[0m07:10:44.516220 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:10:44.516811 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:10:44.517426 [info ] [Thread-2 (]: 5 of 8 START test not_null_raw_weather_DATE .................................... [RUN]
+[0m07:10:44.518152 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_CITY.aaf5d3c78f, now test.itm327.not_null_raw_weather_DATE.2b06886be0)
+[0m07:10:44.518654 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:10:44.524511 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:10:44.525276 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:10:44.529066 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:10:44.530285 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:10:44.530817 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_DATE.2b06886be0: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_DATE.2b06886be0"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:44.641807 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.110 seconds
+[0m07:10:44.644269 [info ] [Thread-2 (]: 5 of 8 PASS not_null_raw_weather_DATE .......................................... [[32mPASS[0m in 0.13s]
+[0m07:10:44.645071 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:10:44.645713 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:10:44.646424 [info ] [Thread-2 (]: 6 of 8 START test unique_raw_news_ID ........................................... [RUN]
+[0m07:10:44.647125 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_DATE.2b06886be0, now test.itm327.unique_raw_news_ID.e6829fe6a1)
+[0m07:10:44.647632 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:10:44.657888 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:10:44.658834 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:10:44.662779 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:10:44.664030 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:10:44.664619 [debug] [Thread-2 (]: On test.itm327.unique_raw_news_ID.e6829fe6a1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_news_ID.e6829fe6a1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    ID as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is not null
+group by ID
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:44.781672 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.116 seconds
+[0m07:10:44.784144 [info ] [Thread-2 (]: 6 of 8 PASS unique_raw_news_ID ................................................. [[32mPASS[0m in 0.14s]
+[0m07:10:44.784973 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:10:44.785573 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:10:44.786296 [info ] [Thread-2 (]: 7 of 8 START test unique_raw_stocks_SYMBOL_TRADE_DATE .......................... [RUN]
+[0m07:10:44.786980 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_news_ID.e6829fe6a1, now test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa)
+[0m07:10:44.787528 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:10:44.793327 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:10:44.794191 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:10:44.797806 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:10:44.799147 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:10:44.799709 [debug] [Thread-2 (]: On test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    SYMBOL || '|' || TRADE_DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL || '|' || TRADE_DATE is not null
+group by SYMBOL || '|' || TRADE_DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:44.922120 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.122 seconds
+[0m07:10:44.924379 [info ] [Thread-2 (]: 7 of 8 PASS unique_raw_stocks_SYMBOL_TRADE_DATE ................................ [[32mPASS[0m in 0.14s]
+[0m07:10:44.925114 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:10:44.925710 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:10:44.926426 [info ] [Thread-2 (]: 8 of 8 START test unique_raw_weather_CITY_DATE ................................. [RUN]
+[0m07:10:44.927110 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa, now test.itm327.unique_raw_weather_CITY_DATE.dcdde17963)
+[0m07:10:44.927596 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:10:44.933444 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:10:44.934276 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:10:44.939645 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:10:44.940904 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:10:44.941464 [debug] [Thread-2 (]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    CITY || '|' || DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY || '|' || DATE is not null
+group by CITY || '|' || DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:10:45.052918 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.111 seconds
+[0m07:10:45.055382 [info ] [Thread-2 (]: 8 of 8 PASS unique_raw_weather_CITY_DATE ....................................... [[32mPASS[0m in 0.13s]
+[0m07:10:45.056198 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:10:45.058597 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m07:10:45.059140 [debug] [Dummy-1   ]: Connection 'test.itm327.unique_raw_weather_CITY_DATE.dcdde17963' was left open.
+[0m07:10:45.059629 [debug] [Dummy-1   ]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: Close
+[0m07:10:45.060157 [info ] [Dummy-1   ]: 
+[0m07:10:45.060637 [info ] [Dummy-1   ]: Finished running 8 data tests in 0 hours 0 minutes and 2.76 seconds (2.76s).
+[0m07:10:45.062269 [debug] [Dummy-1   ]: Command end result
+[0m07:10:45.091491 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:10:45.093579 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:10:45.100915 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m07:10:45.101447 [info ] [Dummy-1   ]: 
+[0m07:10:45.102011 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m07:10:45.102542 [info ] [Dummy-1   ]: 
+[0m07:10:45.103069 [info ] [Dummy-1   ]: Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+[0m07:10:45.105092 [debug] [Dummy-1   ]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 4.159927, "process_in_blocks": "0", "process_kernel_time": 0.9, "process_mem_max_rss": "446964", "process_out_blocks": "0", "process_user_time": 4.11}
+[0m07:10:45.105736 [debug] [Dummy-1   ]: Command `cli test` succeeded at 07:10:45.105463 after 4.16 seconds
+[0m07:10:45.106380 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 07:13:03.951372 | da0a76d6-558b-48ab-8775-ff39c43ddc83 ==============================
+[0m07:13:03.951372 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m07:13:03.952314 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'profiles_dir': '/tmp/dbt_effective_profiles_0n7dho6n', 'fail_fast': 'False', 'debug': 'False', 'log_path': '/tmp/dbt/logs', 'warn_error': 'None', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'log_format': 'default', 'introspect': 'True', 'invocation_command': 'dbt ', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'False'}
+[0m07:13:04.148758 [info ] [Dummy-1   ]: State adapter: dbt-state v0.0.0 is disabled
+[0m07:13:04.242987 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m07:13:04.792149 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m07:13:05.073458 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m07:13:05.074141 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m07:13:05.226416 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:13:05.228827 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:13:05.293838 [info ] [Dummy-1   ]: Found 12 models, 27 data tests, 3 sources, 477 macros
+[0m07:13:05.297125 [info ] [Dummy-1   ]: 
+[0m07:13:05.297697 [info ] [Dummy-1   ]: Concurrency: 1 threads (target='dev')
+[0m07:13:05.298181 [info ] [Dummy-1   ]: 
+[0m07:13:05.298952 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m07:13:05.306236 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_PROJECT_DB_STAGING'
+[0m07:13:05.419349 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:13:05.419963 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m07:13:05.420544 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m07:13:05.814104 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.393 seconds
+[0m07:13:05.818823 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:13:05.819375 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+show objects in PROJECT_DB.STAGING
+    limit 10000
+    
+;
+[0m07:13:05.995273 [debug] [ThreadPool]: SQL status: SUCCESS 95 in 0.175 seconds
+[0m07:13:05.999839 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:13:06.000389 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m07:13:06.082276 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.081 seconds
+[0m07:13:06.118661 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:06.119300 [info ] [Thread-2 (]: 1 of 8 START test not_null_raw_news_ID ......................................... [RUN]
+[0m07:13:06.120023 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_PROJECT_DB_STAGING, now test.itm327.not_null_raw_news_ID.a382e984e6)
+[0m07:13:06.120568 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:06.139197 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:13:06.140035 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:06.163283 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:13:06.164540 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:13:06.165204 [debug] [Thread-2 (]: On test.itm327.not_null_raw_news_ID.a382e984e6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_news_ID.a382e984e6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select ID
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:06.310838 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.145 seconds
+[0m07:13:06.320923 [info ] [Thread-2 (]: 1 of 8 PASS not_null_raw_news_ID ............................................... [[32mPASS[0m in 0.20s]
+[0m07:13:06.321872 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:06.322540 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:06.323478 [info ] [Thread-2 (]: 2 of 8 START test not_null_raw_stocks_SYMBOL ................................... [RUN]
+[0m07:13:06.324244 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_news_ID.a382e984e6, now test.itm327.not_null_raw_stocks_SYMBOL.c136f73248)
+[0m07:13:06.324863 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:06.331194 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:13:06.332075 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:06.336289 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:13:06.337564 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:13:06.338165 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_SYMBOL.c136f73248: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:06.455136 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.116 seconds
+[0m07:13:06.457696 [info ] [Thread-2 (]: 2 of 8 PASS not_null_raw_stocks_SYMBOL ......................................... [[32mPASS[0m in 0.13s]
+[0m07:13:06.458532 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:06.459230 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:06.459896 [info ] [Thread-2 (]: 3 of 8 START test not_null_raw_stocks_TRADE_DATE ............................... [RUN]
+[0m07:13:06.460537 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_SYMBOL.c136f73248, now test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee)
+[0m07:13:06.461109 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:06.467144 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:13:06.467984 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:06.472043 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:13:06.473297 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:13:06.473863 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select TRADE_DATE
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where TRADE_DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:06.549855 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.075 seconds
+[0m07:13:06.552337 [info ] [Thread-2 (]: 3 of 8 PASS not_null_raw_stocks_TRADE_DATE ..................................... [[32mPASS[0m in 0.09s]
+[0m07:13:06.553262 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:06.553932 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:06.554608 [info ] [Thread-2 (]: 4 of 8 START test not_null_raw_weather_CITY .................................... [RUN]
+[0m07:13:06.555269 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee, now test.itm327.not_null_raw_weather_CITY.aaf5d3c78f)
+[0m07:13:06.555783 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:06.563290 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:13:06.564127 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:06.568296 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:13:06.569545 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:13:06.570094 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_CITY.aaf5d3c78f: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:06.683244 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.112 seconds
+[0m07:13:06.685825 [info ] [Thread-2 (]: 4 of 8 PASS not_null_raw_weather_CITY .......................................... [[32mPASS[0m in 0.13s]
+[0m07:13:06.686681 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:06.687336 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:06.688021 [info ] [Thread-2 (]: 5 of 8 START test not_null_raw_weather_DATE .................................... [RUN]
+[0m07:13:06.688780 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_CITY.aaf5d3c78f, now test.itm327.not_null_raw_weather_DATE.2b06886be0)
+[0m07:13:06.689330 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:06.695213 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:13:06.696026 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:06.699831 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:13:06.701061 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:13:06.701591 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_DATE.2b06886be0: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_DATE.2b06886be0"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:06.771856 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.070 seconds
+[0m07:13:06.774321 [info ] [Thread-2 (]: 5 of 8 PASS not_null_raw_weather_DATE .......................................... [[32mPASS[0m in 0.09s]
+[0m07:13:06.775151 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:06.775797 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:06.776410 [info ] [Thread-2 (]: 6 of 8 START test unique_raw_news_ID ........................................... [RUN]
+[0m07:13:06.777174 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_DATE.2b06886be0, now test.itm327.unique_raw_news_ID.e6829fe6a1)
+[0m07:13:06.777714 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:06.787440 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:13:06.788228 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:06.792000 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:13:06.793233 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:13:06.793795 [debug] [Thread-2 (]: On test.itm327.unique_raw_news_ID.e6829fe6a1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_news_ID.e6829fe6a1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    ID as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is not null
+group by ID
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:06.858739 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.064 seconds
+[0m07:13:06.861384 [info ] [Thread-2 (]: 6 of 8 PASS unique_raw_news_ID ................................................. [[32mPASS[0m in 0.08s]
+[0m07:13:06.862301 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:06.862978 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:06.863687 [info ] [Thread-2 (]: 7 of 8 START test unique_raw_stocks_SYMBOL_TRADE_DATE .......................... [RUN]
+[0m07:13:06.864434 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_news_ID.e6829fe6a1, now test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa)
+[0m07:13:06.865056 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:06.871232 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:13:06.872100 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:06.876097 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:13:06.877521 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:13:06.878144 [debug] [Thread-2 (]: On test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    SYMBOL || '|' || TRADE_DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL || '|' || TRADE_DATE is not null
+group by SYMBOL || '|' || TRADE_DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:06.950451 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.072 seconds
+[0m07:13:06.952906 [info ] [Thread-2 (]: 7 of 8 PASS unique_raw_stocks_SYMBOL_TRADE_DATE ................................ [[32mPASS[0m in 0.09s]
+[0m07:13:06.953732 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:06.954366 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:06.955024 [info ] [Thread-2 (]: 8 of 8 START test unique_raw_weather_CITY_DATE ................................. [RUN]
+[0m07:13:06.955694 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa, now test.itm327.unique_raw_weather_CITY_DATE.dcdde17963)
+[0m07:13:06.956213 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:06.962622 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:13:06.963505 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:06.969199 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:13:06.970510 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:13:06.971127 [debug] [Thread-2 (]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    CITY || '|' || DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY || '|' || DATE is not null
+group by CITY || '|' || DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:07.035784 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.064 seconds
+[0m07:13:07.038315 [info ] [Thread-2 (]: 8 of 8 PASS unique_raw_weather_CITY_DATE ....................................... [[32mPASS[0m in 0.08s]
+[0m07:13:07.039168 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:07.041732 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m07:13:07.042293 [debug] [Dummy-1   ]: Connection 'test.itm327.unique_raw_weather_CITY_DATE.dcdde17963' was left open.
+[0m07:13:07.042794 [debug] [Dummy-1   ]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: Close
+[0m07:13:07.043320 [info ] [Dummy-1   ]: 
+[0m07:13:07.043969 [info ] [Dummy-1   ]: Finished running 8 data tests in 0 hours 0 minutes and 1.74 seconds (1.74s).
+[0m07:13:07.045656 [debug] [Dummy-1   ]: Command end result
+[0m07:13:07.075391 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:13:07.077682 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:13:07.085471 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m07:13:07.086004 [info ] [Dummy-1   ]: 
+[0m07:13:07.086637 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m07:13:07.087170 [info ] [Dummy-1   ]: 
+[0m07:13:07.087679 [info ] [Dummy-1   ]: Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+[0m07:13:07.089655 [debug] [Dummy-1   ]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 3.2145474, "process_in_blocks": "0", "process_kernel_time": 0.98, "process_mem_max_rss": "445232", "process_out_blocks": "0", "process_user_time": 4.42}
+[0m07:13:07.090343 [debug] [Dummy-1   ]: Command `cli test` succeeded at 07:13:07.090070 after 3.22 seconds
+[0m07:13:07.090919 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 07:13:52.986412 | c4400983-0741-466e-8f13-56aaf2c1fba4 ==============================
+[0m07:13:52.986412 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m07:13:52.987514 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'profiles_dir': '/tmp/dbt_effective_profiles_tl4l2la7', 'log_path': '/tmp/dbt/logs', 'fail_fast': 'False', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'empty': 'None', 'quiet': 'False', 'no_print': 'None', 'log_format': 'default', 'static_parser': 'True', 'introspect': 'True', 'invocation_command': 'dbt ', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'False'}
+[0m07:13:53.189016 [info ] [Dummy-1   ]: State adapter: dbt-state v0.0.0 is disabled
+[0m07:13:53.283454 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m07:13:53.835461 [debug] [Dummy-1   ]: checksum: 53ed91fada2233efb98368d1716b44ab532c83a9c293cf1890b7905d5b45fb25, vars: {}, profile: , target: dev, version: 1.9.4
+[0m07:13:54.142162 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m07:13:54.142809 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m07:13:54.295304 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:13:54.297693 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:13:54.364250 [info ] [Dummy-1   ]: Found 12 models, 27 data tests, 3 sources, 477 macros
+[0m07:13:54.368144 [info ] [Dummy-1   ]: 
+[0m07:13:54.368784 [info ] [Dummy-1   ]: Concurrency: 1 threads (target='dev')
+[0m07:13:54.369287 [info ] [Dummy-1   ]: 
+[0m07:13:54.370697 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m07:13:54.378563 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_PROJECT_DB_STAGING'
+[0m07:13:54.486419 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:13:54.487124 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m07:13:54.487681 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m07:13:54.855697 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.368 seconds
+[0m07:13:54.860590 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:13:54.861170 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+show objects in PROJECT_DB.STAGING
+    limit 10000
+    
+;
+[0m07:13:55.001693 [debug] [ThreadPool]: SQL status: SUCCESS 95 in 0.140 seconds
+[0m07:13:55.006657 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_STAGING"
+[0m07:13:55.007366 [debug] [ThreadPool]: On list_PROJECT_DB_STAGING: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "connection_name": "list_PROJECT_DB_STAGING"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m07:13:55.088038 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.080 seconds
+[0m07:13:55.125039 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:55.125752 [info ] [Thread-2 (]: 1 of 27 START test not_null_raw_news_ID ........................................ [RUN]
+[0m07:13:55.126832 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_PROJECT_DB_STAGING, now test.itm327.not_null_raw_news_ID.a382e984e6)
+[0m07:13:55.127437 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:55.145765 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:13:55.146651 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:55.170947 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:13:55.172303 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_news_ID.a382e984e6"
+[0m07:13:55.172897 [debug] [Thread-2 (]: On test.itm327.not_null_raw_news_ID.a382e984e6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_news_ID.a382e984e6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select ID
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.306459 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.133 seconds
+[0m07:13:55.315877 [info ] [Thread-2 (]: 1 of 27 PASS not_null_raw_news_ID .............................................. [[32mPASS[0m in 0.19s]
+[0m07:13:55.316765 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_news_ID.a382e984e6
+[0m07:13:55.317411 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:55.318086 [info ] [Thread-2 (]: 2 of 27 START test not_null_raw_stocks_SYMBOL .................................. [RUN]
+[0m07:13:55.318813 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_news_ID.a382e984e6, now test.itm327.not_null_raw_stocks_SYMBOL.c136f73248)
+[0m07:13:55.319333 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:55.325441 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:13:55.326216 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:55.330076 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:13:55.331286 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"
+[0m07:13:55.331840 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_SYMBOL.c136f73248: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_SYMBOL.c136f73248"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.451006 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.118 seconds
+[0m07:13:55.453509 [info ] [Thread-2 (]: 2 of 27 PASS not_null_raw_stocks_SYMBOL ........................................ [[32mPASS[0m in 0.13s]
+[0m07:13:55.454356 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_SYMBOL.c136f73248
+[0m07:13:55.455166 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:55.455867 [info ] [Thread-2 (]: 3 of 27 START test not_null_raw_stocks_TRADE_DATE .............................. [RUN]
+[0m07:13:55.456573 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_SYMBOL.c136f73248, now test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee)
+[0m07:13:55.457115 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:55.463153 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:13:55.463986 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:55.469111 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:13:55.470255 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"
+[0m07:13:55.470853 [debug] [Thread-2 (]: On test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select TRADE_DATE
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where TRADE_DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.541480 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.070 seconds
+[0m07:13:55.543922 [info ] [Thread-2 (]: 3 of 27 PASS not_null_raw_stocks_TRADE_DATE .................................... [[32mPASS[0m in 0.09s]
+[0m07:13:55.544731 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee
+[0m07:13:55.545346 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:55.546038 [info ] [Thread-2 (]: 4 of 27 START test not_null_raw_weather_CITY ................................... [RUN]
+[0m07:13:55.546699 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_stocks_TRADE_DATE.28dd094fee, now test.itm327.not_null_raw_weather_CITY.aaf5d3c78f)
+[0m07:13:55.547314 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:55.553310 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:13:55.554117 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:55.557937 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:13:55.559133 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"
+[0m07:13:55.559665 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_CITY.aaf5d3c78f: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_CITY.aaf5d3c78f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.669685 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.109 seconds
+[0m07:13:55.672234 [info ] [Thread-2 (]: 4 of 27 PASS not_null_raw_weather_CITY ......................................... [[32mPASS[0m in 0.13s]
+[0m07:13:55.673029 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_CITY.aaf5d3c78f
+[0m07:13:55.673679 [debug] [Thread-2 (]: Began running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:55.674341 [info ] [Thread-2 (]: 5 of 27 START test not_null_raw_weather_DATE ................................... [RUN]
+[0m07:13:55.675084 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_CITY.aaf5d3c78f, now test.itm327.not_null_raw_weather_DATE.2b06886be0)
+[0m07:13:55.675594 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:55.681378 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:13:55.682119 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:55.685992 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:13:55.687204 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_raw_weather_DATE.2b06886be0"
+[0m07:13:55.687761 [debug] [Thread-2 (]: On test.itm327.not_null_raw_weather_DATE.2b06886be0: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.not_null_raw_weather_DATE.2b06886be0"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.752139 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.064 seconds
+[0m07:13:55.754634 [info ] [Thread-2 (]: 5 of 27 PASS not_null_raw_weather_DATE ......................................... [[32mPASS[0m in 0.08s]
+[0m07:13:55.755476 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_raw_weather_DATE.2b06886be0
+[0m07:13:55.756078 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:13:55.756732 [info ] [Thread-2 (]: 6 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE  [RUN]
+[0m07:13:55.757391 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_raw_weather_DATE.2b06886be0, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393)
+[0m07:13:55.757923 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:13:55.766077 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"
+[0m07:13:55.766934 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:13:55.770682 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"
+[0m07:13:55.771889 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"
+[0m07:13:55.772580 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where CLOSE is not null and CLOSE <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.831269 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.058 seconds
+[0m07:13:55.833719 [info ] [Thread-2 (]: 6 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE  [[32mPASS[0m in 0.08s]
+[0m07:13:55.834539 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393
+[0m07:13:55.835236 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:13:55.835907 [info ] [Thread-2 (]: 7 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH  [RUN]
+[0m07:13:55.836565 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.233d0d1393, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa)
+[0m07:13:55.837055 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:13:55.842868 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"
+[0m07:13:55.843673 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:13:55.847509 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"
+[0m07:13:55.848631 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"
+[0m07:13:55.849143 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where HIGH is not null and HIGH <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.897885 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.048 seconds
+[0m07:13:55.900292 [info ] [Thread-2 (]: 7 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH  [[32mPASS[0m in 0.06s]
+[0m07:13:55.901138 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa
+[0m07:13:55.901746 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:13:55.902383 [info ] [Thread-2 (]: 8 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW  [RUN]
+[0m07:13:55.903080 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.2758015afa, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1)
+[0m07:13:55.903599 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:13:55.909508 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"
+[0m07:13:55.910279 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:13:55.915654 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"
+[0m07:13:55.916775 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"
+[0m07:13:55.917311 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where LOW is not null and LOW <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:13:55.973149 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.055 seconds
+[0m07:13:55.975598 [info ] [Thread-2 (]: 8 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW . [[32mPASS[0m in 0.07s]
+[0m07:13:55.976383 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1
+[0m07:13:55.977035 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:13:55.977757 [info ] [Thread-2 (]: 9 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN  [RUN]
+[0m07:13:55.978404 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.6896ca85c1, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5)
+[0m07:13:55.978967 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:13:55.984836 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"
+[0m07:13:55.985602 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:13:55.989349 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"
+[0m07:13:55.990421 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"
+[0m07:13:55.991026 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where OPEN is not null and OPEN <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.074623 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.083 seconds
+[0m07:13:56.076930 [info ] [Thread-2 (]: 9 of 27 PASS source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN  [[32mPASS[0m in 0.10s]
+[0m07:13:56.077716 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5
+[0m07:13:56.078346 [debug] [Thread-2 (]: Began running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:13:56.079005 [info ] [Thread-2 (]: 10 of 27 START test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME  [RUN]
+[0m07:13:56.079697 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.9ea7a071f5, now test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375)
+[0m07:13:56.080225 [debug] [Thread-2 (]: Began compiling node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:13:56.086046 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"
+[0m07:13:56.086938 [debug] [Thread-2 (]: Began executing node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:13:56.090835 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"
+[0m07:13:56.092024 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"
+[0m07:13:56.094271 [debug] [Thread-2 (]: On test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+
+select *
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where VOLUME is not null and VOLUME <= 0
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.146589 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.052 seconds
+[0m07:13:56.149043 [error] [Thread-2 (]: 10 of 27 FAIL 1 source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME  [[31mFAIL 1[0m in 0.07s]
+[0m07:13:56.149839 [debug] [Thread-2 (]: Finished running node test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375
+[0m07:13:56.150442 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:13:56.151152 [info ] [Thread-2 (]: 11 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_ .. [RUN]
+[0m07:13:56.151824 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.4f9d355375, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127)
+[0m07:13:56.152324 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:13:56.157925 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"
+[0m07:13:56.158679 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:13:56.162420 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"
+[0m07:13:56.163595 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"
+[0m07:13:56.164298 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "headline"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "headline" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.221052 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.056 seconds
+[0m07:13:56.223409 [info ] [Thread-2 (]: 11 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_ ........ [[32mPASS[0m in 0.07s]
+[0m07:13:56.224163 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127
+[0m07:13:56.224741 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:13:56.225334 [info ] [Thread-2 (]: 12 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_ ........ [RUN]
+[0m07:13:56.225951 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__headline_.b98e4a9127, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598)
+[0m07:13:56.226439 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:13:56.232107 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"
+[0m07:13:56.232911 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:13:56.236956 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"
+[0m07:13:56.238104 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"
+[0m07:13:56.238692 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "id"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "id" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.290415 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.051 seconds
+[0m07:13:56.292808 [info ] [Thread-2 (]: 12 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_ .............. [[32mPASS[0m in 0.07s]
+[0m07:13:56.293630 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598
+[0m07:13:56.294243 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:13:56.294949 [info ] [Thread-2 (]: 13 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_  [RUN]
+[0m07:13:56.295615 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__id_.e51bc61598, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38)
+[0m07:13:56.296158 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:13:56.303540 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"
+[0m07:13:56.304357 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:13:56.308215 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"
+[0m07:13:56.309281 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"
+[0m07:13:56.309803 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "published_at"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "published_at" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.368158 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.058 seconds
+[0m07:13:56.370430 [info ] [Thread-2 (]: 13 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_ .... [[32mPASS[0m in 0.07s]
+[0m07:13:56.371336 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38
+[0m07:13:56.371971 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:13:56.372581 [info ] [Thread-2 (]: 14 of 27 START test source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_ ... [RUN]
+[0m07:13:56.373213 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__published_at_.faa1078c38, now test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211)
+[0m07:13:56.373735 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:13:56.379455 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"
+[0m07:13:56.380211 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:13:56.384125 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"
+[0m07:13:56.385234 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"
+[0m07:13:56.385750 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "related"
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "related" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.438155 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.052 seconds
+[0m07:13:56.440509 [info ] [Thread-2 (]: 14 of 27 PASS source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_ ......... [[32mPASS[0m in 0.07s]
+[0m07:13:56.441299 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211
+[0m07:13:56.441921 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:13:56.442536 [info ] [Thread-2 (]: 15 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE .. [RUN]
+[0m07:13:56.443295 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_NEWS_DAG_ABRAHAM_A__related_.0912a23211, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515)
+[0m07:13:56.443842 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:13:56.449524 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"
+[0m07:13:56.450298 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:13:56.455900 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"
+[0m07:13:56.457032 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"
+[0m07:13:56.457573 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CLOSE
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where CLOSE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.516952 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.059 seconds
+[0m07:13:56.519334 [info ] [Thread-2 (]: 15 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE ........ [[32mPASS[0m in 0.08s]
+[0m07:13:56.520167 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515
+[0m07:13:56.520797 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:13:56.521432 [info ] [Thread-2 (]: 16 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME  [RUN]
+[0m07:13:56.522129 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_CLOSE.798df00515, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2)
+[0m07:13:56.522647 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:13:56.528538 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"
+[0m07:13:56.529363 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:13:56.533381 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"
+[0m07:13:56.534455 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"
+[0m07:13:56.535100 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATETIME
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where DATETIME is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.590228 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.054 seconds
+[0m07:13:56.592618 [info ] [Thread-2 (]: 16 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME ..... [[32mPASS[0m in 0.07s]
+[0m07:13:56.593389 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2
+[0m07:13:56.594014 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:13:56.594624 [info ] [Thread-2 (]: 17 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH ... [RUN]
+[0m07:13:56.595347 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_DATETIME.832e3307b2, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161)
+[0m07:13:56.595876 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:13:56.601639 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"
+[0m07:13:56.602442 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:13:56.606458 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"
+[0m07:13:56.607720 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"
+[0m07:13:56.608262 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select HIGH
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where HIGH is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.671952 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.063 seconds
+[0m07:13:56.674339 [info ] [Thread-2 (]: 17 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH ......... [[32mPASS[0m in 0.08s]
+[0m07:13:56.675241 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161
+[0m07:13:56.675890 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:13:56.676548 [info ] [Thread-2 (]: 18 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW .... [RUN]
+[0m07:13:56.677253 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_HIGH.cf256b4161, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171)
+[0m07:13:56.677807 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:13:56.685432 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"
+[0m07:13:56.686333 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:13:56.690373 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"
+[0m07:13:56.691659 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"
+[0m07:13:56.692266 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select LOW
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where LOW is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.749113 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.056 seconds
+[0m07:13:56.751584 [info ] [Thread-2 (]: 18 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW .......... [[32mPASS[0m in 0.07s]
+[0m07:13:56.752460 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171
+[0m07:13:56.753128 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:13:56.753808 [info ] [Thread-2 (]: 19 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN ... [RUN]
+[0m07:13:56.754488 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_LOW.2f563da171, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2)
+[0m07:13:56.755087 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:13:56.761000 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"
+[0m07:13:56.761825 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:13:56.765834 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"
+[0m07:13:56.767093 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"
+[0m07:13:56.767683 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select OPEN
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where OPEN is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.825561 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.057 seconds
+[0m07:13:56.828036 [info ] [Thread-2 (]: 19 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN ......... [[32mPASS[0m in 0.07s]
+[0m07:13:56.828838 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2
+[0m07:13:56.829477 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:13:56.830110 [info ] [Thread-2 (]: 20 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL . [RUN]
+[0m07:13:56.830856 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_OPEN.92ed2205c2, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf)
+[0m07:13:56.831419 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:13:56.839197 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"
+[0m07:13:56.840027 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:13:56.843828 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"
+[0m07:13:56.844955 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"
+[0m07:13:56.845515 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.905557 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.059 seconds
+[0m07:13:56.908061 [info ] [Thread-2 (]: 20 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL ....... [[32mPASS[0m in 0.08s]
+[0m07:13:56.908897 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf
+[0m07:13:56.909526 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:13:56.910190 [info ] [Thread-2 (]: 21 of 27 START test source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME . [RUN]
+[0m07:13:56.910936 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_SYMBOL.4e6591e5cf, now test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e)
+[0m07:13:56.911456 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:13:56.917731 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"
+[0m07:13:56.918545 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:13:56.922607 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"
+[0m07:13:56.923889 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"
+[0m07:13:56.924472 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select VOLUME
+from PROJECT_DB.RAW.STOCK_API_DAG_ABRAHAM_A
+where VOLUME is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:56.981038 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.056 seconds
+[0m07:13:56.983512 [info ] [Thread-2 (]: 21 of 27 PASS source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME ....... [[32mPASS[0m in 0.07s]
+[0m07:13:56.984347 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e
+[0m07:13:56.984981 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:13:56.985626 [info ] [Thread-2 (]: 22 of 27 START test source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_ ....... [RUN]
+[0m07:13:56.986290 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME.8985368b9e, now test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160)
+[0m07:13:56.986853 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:13:56.992937 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"
+[0m07:13:56.993726 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:13:56.999433 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"
+[0m07:13:57.000618 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"
+[0m07:13:57.001199 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "city"
+from PROJECT_DB.RAW.WEATHER_ABRAHAM_A
+where "city" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:57.054704 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.053 seconds
+[0m07:13:57.057110 [info ] [Thread-2 (]: 22 of 27 PASS source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_ ............. [[32mPASS[0m in 0.07s]
+[0m07:13:57.057942 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160
+[0m07:13:57.058558 [debug] [Thread-2 (]: Began running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:13:57.059282 [info ] [Thread-2 (]: 23 of 27 START test source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_ ....... [RUN]
+[0m07:13:57.059942 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__city_.56a3fb7160, now test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2)
+[0m07:13:57.060454 [debug] [Thread-2 (]: Began compiling node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:13:57.066546 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"
+[0m07:13:57.067493 [debug] [Thread-2 (]: Began executing node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:13:57.071430 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"
+[0m07:13:57.072622 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"
+[0m07:13:57.073199 [debug] [Thread-2 (]: On test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select "date"
+from PROJECT_DB.RAW.WEATHER_ABRAHAM_A
+where "date" is null
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:57.124576 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.051 seconds
+[0m07:13:57.126961 [info ] [Thread-2 (]: 23 of 27 PASS source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_ ............. [[32mPASS[0m in 0.07s]
+[0m07:13:57.127810 [debug] [Thread-2 (]: Finished running node test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2
+[0m07:13:57.128448 [debug] [Thread-2 (]: Began running node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:13:57.129137 [info ] [Thread-2 (]: 24 of 27 START test source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_ .......... [RUN]
+[0m07:13:57.129829 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_not_null_snowbearair_WEATHER_ABRAHAM_A__date_.d1ea381ca2, now test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7)
+[0m07:13:57.130344 [debug] [Thread-2 (]: Began compiling node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:13:57.138690 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"
+[0m07:13:57.139642 [debug] [Thread-2 (]: Began executing node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:13:57.143578 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"
+[0m07:13:57.144825 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"
+[0m07:13:57.145431 [debug] [Thread-2 (]: On test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    "id" as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.RAW.NEWS_DAG_ABRAHAM_A
+where "id" is not null
+group by "id"
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:57.212701 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.067 seconds
+[0m07:13:57.215136 [error] [Thread-2 (]: 24 of 27 FAIL 33318 source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_ .......... [[31mFAIL 33318[0m in 0.09s]
+[0m07:13:57.215930 [debug] [Thread-2 (]: Finished running node test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7
+[0m07:13:57.216529 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:57.217134 [info ] [Thread-2 (]: 25 of 27 START test unique_raw_news_ID ......................................... [RUN]
+[0m07:13:57.217778 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.b49e245dd7, now test.itm327.unique_raw_news_ID.e6829fe6a1)
+[0m07:13:57.218307 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:57.225912 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:13:57.226790 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:57.230575 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:13:57.231883 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_news_ID.e6829fe6a1"
+[0m07:13:57.232441 [debug] [Thread-2 (]: On test.itm327.unique_raw_news_ID.e6829fe6a1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_news_ID.e6829fe6a1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    ID as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+where ID is not null
+group by ID
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:57.295741 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.063 seconds
+[0m07:13:57.298027 [info ] [Thread-2 (]: 25 of 27 PASS unique_raw_news_ID ............................................... [[32mPASS[0m in 0.08s]
+[0m07:13:57.298865 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_news_ID.e6829fe6a1
+[0m07:13:57.299500 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:57.300120 [info ] [Thread-2 (]: 26 of 27 START test unique_raw_stocks_SYMBOL_TRADE_DATE ........................ [RUN]
+[0m07:13:57.300752 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_news_ID.e6829fe6a1, now test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa)
+[0m07:13:57.301243 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:57.306922 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:13:57.307705 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:57.311424 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:13:57.312672 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"
+[0m07:13:57.313202 [debug] [Thread-2 (]: On test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    SYMBOL || '|' || TRADE_DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+where SYMBOL || '|' || TRADE_DATE is not null
+group by SYMBOL || '|' || TRADE_DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:57.376971 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.063 seconds
+[0m07:13:57.379427 [info ] [Thread-2 (]: 26 of 27 PASS unique_raw_stocks_SYMBOL_TRADE_DATE .............................. [[32mPASS[0m in 0.08s]
+[0m07:13:57.380259 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa
+[0m07:13:57.380901 [debug] [Thread-2 (]: Began running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:57.381549 [info ] [Thread-2 (]: 27 of 27 START test unique_raw_weather_CITY_DATE ............................... [RUN]
+[0m07:13:57.382192 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_raw_stocks_SYMBOL_TRADE_DATE.b2fbf43dfa, now test.itm327.unique_raw_weather_CITY_DATE.dcdde17963)
+[0m07:13:57.382703 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:57.388667 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:13:57.389476 [debug] [Thread-2 (]: Began executing node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:57.395378 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:13:57.396740 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"
+[0m07:13:57.397316 [debug] [Thread-2 (]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "dev", "node_id": "test.itm327.unique_raw_weather_CITY_DATE.dcdde17963"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    CITY || '|' || DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+where CITY || '|' || DATE is not null
+group by CITY || '|' || DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m07:13:57.470703 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.073 seconds
+[0m07:13:57.473068 [info ] [Thread-2 (]: 27 of 27 PASS unique_raw_weather_CITY_DATE ..................................... [[32mPASS[0m in 0.09s]
+[0m07:13:57.473861 [debug] [Thread-2 (]: Finished running node test.itm327.unique_raw_weather_CITY_DATE.dcdde17963
+[0m07:13:57.476325 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m07:13:57.476935 [debug] [Dummy-1   ]: Connection 'test.itm327.unique_raw_weather_CITY_DATE.dcdde17963' was left open.
+[0m07:13:57.477436 [debug] [Dummy-1   ]: On test.itm327.unique_raw_weather_CITY_DATE.dcdde17963: Close
+[0m07:13:57.477979 [info ] [Dummy-1   ]: 
+[0m07:13:57.478540 [info ] [Dummy-1   ]: Finished running 27 data tests in 0 hours 0 minutes and 3.11 seconds (3.11s).
+[0m07:13:57.482324 [debug] [Dummy-1   ]: Command end result
+[0m07:13:57.512714 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m07:13:57.514985 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m07:13:57.523432 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m07:13:57.524028 [info ] [Dummy-1   ]: 
+[0m07:13:57.524623 [info ] [Dummy-1   ]: [31mCompleted with 2 errors, 0 partial successes, and 0 warnings:[0m
+[0m07:13:57.525110 [info ] [Dummy-1   ]: 
+[0m07:13:57.525700 [error] [Dummy-1   ]: [31mFailure in test source_is_positive_amount_snowbearair_STOCK_API_DAG_ABRAHAM_A_VOLUME (models/staging/__sources.yml)[0m
+[0m07:13:57.526238 [error] [Dummy-1   ]:   Got 1 result, configured to fail if != 0
+[0m07:13:57.526638 [info ] [Dummy-1   ]: 
+[0m07:13:57.527201 [info ] [Dummy-1   ]:   compiled code at target/compiled/itm327/models/staging/__sources.yml/source_is_positive_amount_snow_78cd4b48231857539a3e25fe4b0e8295.sql
+[0m07:13:57.527676 [info ] [Dummy-1   ]: 
+[0m07:13:57.528224 [error] [Dummy-1   ]: [31mFailure in test source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_ (models/staging/__sources.yml)[0m
+[0m07:13:57.528725 [error] [Dummy-1   ]:   Got 33318 results, configured to fail if != 0
+[0m07:13:57.529104 [info ] [Dummy-1   ]: 
+[0m07:13:57.529540 [info ] [Dummy-1   ]:   compiled code at target/compiled/itm327/models/staging/__sources.yml/source_unique_snowbearair_NEWS_DAG_ABRAHAM_A__id_.sql
+[0m07:13:57.529985 [info ] [Dummy-1   ]: 
+[0m07:13:57.530432 [info ] [Dummy-1   ]: Done. PASS=25 WARN=0 ERROR=2 SKIP=0 TOTAL=27
+[0m07:13:57.532516 [debug] [Dummy-1   ]: Resource report: {"command_name": "test", "command_success": false, "command_wall_clock_time": 4.6256313, "process_in_blocks": "0", "process_kernel_time": 0.93, "process_mem_max_rss": "446048", "process_out_blocks": "0", "process_user_time": 4.86}
+[0m07:13:57.533149 [debug] [Dummy-1   ]: Command `cli test` failed at 07:13:57.532898 after 4.63 seconds
+[0m07:13:57.533693 [debug] [Dummy-1   ]: Flushing usage events
