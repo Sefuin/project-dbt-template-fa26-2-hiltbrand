@@ -48,4 +48,15 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select
+    id,
+    trim(upper(related)) as symbol,
+    datetime::date as date_key,
+    datetime::timestamp_ltz as published_at,
+    headline,
+    category,
+    source,
+    summary,
+    url
+
+from {{ ref('raw_news') }}

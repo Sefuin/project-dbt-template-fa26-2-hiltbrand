@@ -2,13 +2,13 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.fct_daily_weather_ABRAHAMA
+        create or replace transient table PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
          as
         (-- ============================================================
 -- fct_daily_weather
 -- Fact table: one row per city per observation day
 -- Grain: CITY + DATE
--- Source: PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+-- Source: PROJECT_DB.MODELED.raw_weather_ABRAHAMA
 -- ============================================================
 --
 -- Accepts cleaned weather readings from staging into the warehouse
@@ -34,7 +34,14 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select 
+    date, 
+    city, 
+    max_temp,
+    min_temp,
+    precip, 
+    max_wind
+FROM PROJECT_DB.MODELED.raw_weather_ABRAHAMA
         );
       
   

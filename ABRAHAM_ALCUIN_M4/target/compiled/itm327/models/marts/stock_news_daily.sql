@@ -2,8 +2,8 @@
 -- stock_news_daily
 -- DA Mart: daily stock performance enriched with news coverage
 -- Grain: SYMBOL + TRADE_DATE
--- Sources: PROJECT_DB.STAGING.fct_daily_stocks_ABRAHAMA, PROJECT_DB.STAGING.dim_news_ABRAHAMA,
---          PROJECT_DB.STAGING.dim_symbols_ABRAHAMA, PROJECT_DB.STAGING.dim_date_ABRAHAMA
+-- Sources: PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA, PROJECT_DB.MODELED.dim_news_ABRAHAMA,
+--          PROJECT_DB.MODELED.dim_symbols_ABRAHAMA, PROJECT_DB.MODELED.dim_date_ABRAHAMA
 -- Client: Data Analyst — queried in SQL and BI tools
 -- ============================================================
 --

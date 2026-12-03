@@ -2,13 +2,13 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.dim_weather_cities_ABRAHAMA
+        create or replace transient table PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA
          as
         (-- ============================================================
 -- dim_weather_cities
 -- Dimension table: one row per financial hub city
 -- Grain: CITY
--- Source: PROJECT_DB.STAGING.raw_weather_ABRAHAMA
+-- Source: PROJECT_DB.MODELED.raw_weather_ABRAHAMA
 -- ============================================================
 --
 -- Contains climatological statistics for each city tracked by
@@ -50,7 +50,23 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select
+    city, 
+    min(date) as first_observation_date,
+    max(date) as last_observation_date,
+    count(*) as total_observation_days,
+    round(avg(max_temp),2) as avg_max_temp,
+    round(avg(min_temp),2) as avg_min_temp,
+    round(avg(precip), 2) as avg_daily_precip,
+    round(avg(max_wind),2) as avg_max_wind,
+
+    max(max_temp) as hottest_day_temp,
+    min(min_temp) as coldest_day_temp,
+    max(precip) as wettest_day_precip
+
+from PROJECT_DB.MODELED.raw_weather_ABRAHAMA
+
+   group by city
         );
       
   

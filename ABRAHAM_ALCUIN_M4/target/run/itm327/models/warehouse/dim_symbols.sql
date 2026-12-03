@@ -2,13 +2,13 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.dim_symbols_ABRAHAMA
+        create or replace transient table PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
          as
         (-- ============================================================
 -- dim_symbols
 -- Dimension table: one row per unique stock symbol
 -- Grain: SYMBOL
--- Source: PROJECT_DB.STAGING.raw_stocks_ABRAHAMA
+-- Source: PROJECT_DB.MODELED.raw_stocks_ABRAHAMA
 -- ============================================================
 --
 -- Contains descriptive attributes about each ticker derived from
@@ -52,7 +52,19 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select
+    symbol,
+    min(trade_date) as first_seen_date,
+    max(trade_date) as last_seen_date,
+    count(*) as total_trading_days,
+    max(high) as all_time_high,
+    min(low) as all_time_low,
+    avg(close) as avg_close_price,
+    avg(volume) as avg_daily_volume
+
+from PROJECT_DB.MODELED.raw_stocks_ABRAHAMA
+
+group by symbol
         );
       
   

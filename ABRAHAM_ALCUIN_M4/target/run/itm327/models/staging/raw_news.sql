@@ -1,5 +1,5 @@
 
-  create or replace   view PROJECT_DB.STAGING.raw_news_ABRAHAMA
+  create or replace   view PROJECT_DB.MODELED.raw_news_ABRAHAMA
   
    as (
     -- TODO: Update the source table name to match your prefix (e.g., SMITHJ_NEWS)

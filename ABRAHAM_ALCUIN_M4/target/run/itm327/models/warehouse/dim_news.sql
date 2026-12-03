@@ -2,13 +2,13 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.dim_news_ABRAHAMA
+        create or replace transient table PROJECT_DB.MODELED.dim_news_ABRAHAMA
          as
         (-- ============================================================
 -- dim_news
 -- Dimension table: one row per news article
 -- Grain: ID (unique article identifier)
--- Source: PROJECT_DB.STAGING.raw_news_ABRAHAMA
+-- Source: PROJECT_DB.MODELED.raw_news_ABRAHAMA
 -- ============================================================
 --
 -- News articles are dimension data — they are rich with descriptive
@@ -54,7 +54,18 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+select
+    id,
+    trim(upper(related)) as symbol,
+    datetime::date as date_key,
+    datetime::timestamp_ltz as published_at,
+    headline,
+    category,
+    source,
+    summary,
+    url
+
+from PROJECT_DB.MODELED.raw_news_ABRAHAMA
         );
       
   

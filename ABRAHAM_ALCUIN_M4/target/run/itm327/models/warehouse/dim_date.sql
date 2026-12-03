@@ -2,7 +2,7 @@
   
     
 
-        create or replace transient table PROJECT_DB.STAGING.dim_date_ABRAHAMA
+        create or replace transient table PROJECT_DB.MODELED.dim_date_ABRAHAMA
          as
         (-- ============================================================
 -- dim_date
@@ -26,8 +26,8 @@
 
 WITH date_spine AS (
     SELECT
-        DATEADD(DAY, SEQ4(), '2023-01-01'::DATE) AS DATE_KEY  -- TODO: update start date
-    FROM TABLE(GENERATOR(ROWCOUNT => 365 * 5))                 -- TODO: update years to cover your data
+        DATEADD(DAY, SEQ4(), '2026-09-15'::DATE) AS DATE_KEY -- TODO: update start date
+    FROM TABLE(GENERATOR(ROWCOUNT => 365 * 5))                -- TODO: update years to cover your data
 )
 
 SELECT
@@ -48,11 +48,13 @@ SELECT
     -- Business flags
     DAYOFWEEKISO(DATE_KEY) IN (6, 7)            AS IS_WEEKEND,
     DAYOFWEEKISO(DATE_KEY) NOT IN (6, 7)        AS IS_WEEKDAY,
-    DAYOFWEEKISO(DATE_KEY) NOT IN (6, 7)        AS IS_TRADING_DAY  -- approximation: excludes weekends
+    DAYOFWEEKISO(DATE_KEY) NOT IN (6, 7)        AS IS_TRADING_DAY,  -- approximation: excludes weekends
                                                                     -- does not account for market holidays
+    DATE_KEY = LAST_DAY(DATE_KEY, 'MONTH') AS IS_MONTH_END,
+    DATE_KEY = LAST_DAY(DATE_KEY, 'QUARTER') AS IS_QUARTER_END
 
 FROM date_spine
-WHERE DATE_KEY <= CURRENT_DATE() + INTERVAL '1 YEAR'  -- TODO: adjust future buffer if needed
+WHERE DATE_KEY <= CURRENT_DATE() + INTERVAL '1 YEAR' -- TODO: adjust future buffer if needed
 
 -- ============================================================
 -- HOW GENERATOR WORKS:
