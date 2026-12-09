@@ -43,4 +43,50 @@
 -- ============================================================
 
 -- TODO: Write your CTEs and SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+WITH news_by_day AS (
+    SELECT
+        symbol,
+        date_key,
+        COUNT(*) AS news_article_count,
+        LISTAGG(headline, ' | ')
+            WITHIN GROUP (ORDER BY published_at) AS headlines
+    FROM {{ ref('dim_news') }}
+    GROUP BY
+        symbol,
+        date_key
+)
+
+SELECT
+    f.symbol,
+    f.trade_date,
+    f.open,
+    f.high,
+    f.low,
+    f.close,
+    f.volume,
+    f.daily_range,
+    f.daily_change,
+    f.pct_change,
+    f.direction,
+
+    COALESCE(n.news_article_count, 0) AS news_article_count,
+    n.headlines,
+
+    s.all_time_high,
+    s.all_time_low,
+    s.avg_close_price,
+
+    ROUND(
+        ((f.close - s.all_time_high) /
+            NULLIF(s.all_time_high, 0)) * 100,
+        4
+    ) AS pct_from_ath
+
+FROM {{ ref('fct_daily_stocks') }} AS f
+
+LEFT JOIN news_by_day AS n
+    ON f.symbol = n.symbol
+    AND f.trade_date = n.date_key
+
+LEFT JOIN {{ ref('dim_symbols') }} AS s
+    ON f.symbol = s.symbol
