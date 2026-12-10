@@ -26,35 +26,56 @@
 
 WITH date_spine AS (
     SELECT
-        DATEADD(DAY, SEQ4(), '2026-09-15'::DATE) AS DATE_KEY -- TODO: update start date
-    FROM TABLE(GENERATOR(ROWCOUNT => 365 * 5))                -- TODO: update years to cover your data
+        DATEADD(DAY, SEQ4(), '2026-09-15'::DATE) AS full_date
+    FROM TABLE(GENERATOR(ROWCOUNT => 365 * 5))
+),
+
+calendar_dates AS (
+    SELECT
+        TO_NUMBER(TO_CHAR(full_date, 'YYYYMMDD')) AS date_key,
+        full_date,
+
+        DAYNAME(full_date)                        AS day_of_week_name,
+        DAYOFWEEKISO(full_date)                   AS day_of_week_num,
+        DAY(full_date)                            AS day_of_month,
+
+        WEEKOFYEAR(full_date)                     AS week_of_year,
+        MONTH(full_date)                          AS month_num,
+        MONTHNAME(full_date)                      AS month_name,
+        QUARTER(full_date)                        AS quarter,
+        YEAR(full_date)                           AS year,
+
+        DAYOFWEEKISO(full_date) IN (6, 7)         AS is_weekend,
+        DAYOFWEEKISO(full_date) NOT in (6, 7)     AS is_weekday,
+        DAYOFWEEKISO(full_date) NOT IN (6, 7)     AS is_trading_day,
+        full_date = LAST_DAY(full_date, 'MONTH')  AS is_month_end,
+        full_date = LAST_DAY(full_date, 'QUARTER') AS is_quarter_end
+
+    FROM date_spine
+    WHERE full_date <= CURRENT_DATE() + INTERVAL '1 YEAR'
 )
 
 SELECT
-    DATE_KEY,
+    0                       AS date_key,
+    '1900-01-01'::DATE      AS full_date,
+    'Unknown'               AS day_of_week_name,
+    0                       as day_of_week_num,
+    0                       AS day_of_month,
+    0                       AS week_of_year,
+    0                       AS month_num,
+    'Unknown'               AS month_name,
+    0                       AS quarter,
+    0                       AS year,
+    FALSE                   AS is_weekend,
+    FALSE                   AS is_weekday,
+    FALSE                   AS is_trading_day,
+    FALSE                   AS is_month_end,
+    FALSE                   AS is_quarter_end
 
-    -- Day attributes
-    DAYNAME(DATE_KEY)                           AS DAY_OF_WEEK_NAME,
-    DAYOFWEEKISO(DATE_KEY)                      AS DAY_OF_WEEK_NUM,
-    DAY(DATE_KEY)                               AS DAY_OF_MONTH,
+UNION ALL
 
-    -- Week / Month / Quarter / Year
-    WEEKOFYEAR(DATE_KEY)                        AS WEEK_OF_YEAR,
-    MONTH(DATE_KEY)                             AS MONTH_NUM,
-    MONTHNAME(DATE_KEY)                         AS MONTH_NAME,
-    QUARTER(DATE_KEY)                           AS QUARTER,
-    YEAR(DATE_KEY)                              AS YEAR,
-
-    -- Business flags
-    DAYOFWEEKISO(DATE_KEY) IN (6, 7)            AS IS_WEEKEND,
-    DAYOFWEEKISO(DATE_KEY) NOT IN (6, 7)        AS IS_WEEKDAY,
-    DAYOFWEEKISO(DATE_KEY) NOT IN (6, 7)        AS IS_TRADING_DAY,  -- approximation: excludes weekends
-                                                                    -- does not account for market holidays
-    DATE_KEY = LAST_DAY(DATE_KEY, 'MONTH') AS IS_MONTH_END,
-    DATE_KEY = LAST_DAY(DATE_KEY, 'QUARTER') AS IS_QUARTER_END
-
-FROM date_spine
-WHERE DATE_KEY <= CURRENT_DATE() + INTERVAL '1 YEAR' -- TODO: adjust future buffer if needed
+SELECT *
+FROM calendar_dates
 
 -- ============================================================
 -- HOW GENERATOR WORKS:

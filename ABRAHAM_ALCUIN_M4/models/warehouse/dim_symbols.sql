@@ -46,16 +46,58 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select
+WITH symbol_stats AS (
+    SELECT
+        symbol,
+        MIN(trade_date) AS first_seen_date,
+        MAX(trade_date) AS last_seen_date,
+        COUNT(*) AS total_trading_days,
+        MAX(high) AS all_time_high,
+        MIN(low) AS all_time_low,
+        AVG(close) AS avg_close_price,
+        AVG(volume) AS avg_daily_volume
+
+    FROM {{ ref('raw_stocks') }}
+    GROUP BY symbol
+),
+
+numbered_symbols AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY symbol) AS symbol_key,
+        symbol,
+        first_seen_date,
+        last_seen_date,
+        total_trading_days,
+        all_time_high,
+        all_time_low,
+        avg_close_price,
+        avg_daily_volume
+
+    FROM symbol_stats
+)
+
+SELECT
+    0                  AS symbol_key,
+    'Unknown'          AS symbol,
+    '1900-01-01'::DATE AS first_seen_date,
+    '1900-01-01'::DATE AS last_seen_date,
+    0                  AS total_trading_days,
+    0                  AS all_time_high,
+    0                  AS all_time_low,
+    0                  AS avg_close_price,
+    0                  AS avg_daily_volume
+
+UNION ALL
+
+SELECT
+    symbol_key,
     symbol,
-    min(trade_date) as first_seen_date,
-    max(trade_date) as last_seen_date,
-    count(*) as total_trading_days,
-    max(high) as all_time_high,
-    min(low) as all_time_low,
-    avg(close) as avg_close_price,
-    avg(volume) as avg_daily_volume
+    first_seen_date,
+    last_seen_date,
+    total_trading_days,
+    all_time_high,
+    all_time_low,
+    avg_close_price,
+    avg_daily_volume
 
-from {{ ref('raw_stocks') }}
-
-group by symbol
+FROM numbered_symbols

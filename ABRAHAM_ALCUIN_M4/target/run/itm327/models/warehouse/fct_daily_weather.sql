@@ -34,14 +34,24 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select 
-    date, 
-    city, 
-    max_temp,
-    min_temp,
-    precip, 
-    max_wind
-FROM PROJECT_DB.MODELED.raw_weather_ABRAHAMA
+SELECT
+    COALESCE(c.city_key, 0) AS city_key,
+    COALESCE(d.date_key, 0) AS date_key,
+
+    r.date,
+    r.city,
+    r.max_temp,
+    r.min_temp,
+    r.precip,
+    r.max_wind
+
+FROM PROJECT_DB.MODELED.raw_weather_ABRAHAMA AS r
+
+LEFT JOIN PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA AS c
+    ON r.city = c.city
+
+LEFT JOIN PROJECT_DB.MODELED.dim_date_ABRAHAMA AS d
+    ON r.date = d.full_date
         );
       
   

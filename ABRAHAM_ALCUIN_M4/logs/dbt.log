@@ -10122,3 +10122,2026 @@ having count(*) > 1
 [0m07:51:28.388452 [debug] [Dummy-1   ]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 5.457582, "process_in_blocks": "0", "process_kernel_time": 0.98, "process_mem_max_rss": "449584", "process_out_blocks": "0", "process_user_time": 4.7}
 [0m07:51:28.389111 [debug] [Dummy-1   ]: Command `cli test` succeeded at 07:51:28.388840 after 5.46 seconds
 [0m07:51:28.389704 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 04:08:20.239816 | a422dae6-7b41-4b8f-84f1-5745eeaf2260 ==============================
+[0m04:08:20.239816 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m04:08:20.240763 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'log_cache_events': 'False', 'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'profiles_dir': '/tmp/dbt_effective_profiles_r5j7fr17', 'log_path': '/tmp/dbt/logs', 'version_check': 'True', 'fail_fast': 'False', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'False', 'log_format': 'default', 'invocation_command': 'dbt ', 'introspect': 'True', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'False'}
+[0m04:08:20.439982 [info ] [Dummy-1   ]: State adapter: dbt-state v0.0.0 is disabled
+[0m04:08:20.532820 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m04:08:21.072087 [debug] [Dummy-1   ]: checksum: 6d8301ed5f8f0471e249cbcc8805b42bc5f78a9b258cb4e5c4b012c6ace116b4, vars: {}, profile: , target: prod, version: 1.9.4
+[0m04:08:21.363459 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 7 files changed.
+[0m04:08:21.365048 [debug] [Dummy-1   ]: Partial parsing: updated file: itm327://models/warehouse/warehouse_tests.yml
+[0m04:08:21.365658 [debug] [Dummy-1   ]: Partial parsing: updated file: itm327://models/warehouse/dim_date.sql
+[0m04:08:21.366199 [debug] [Dummy-1   ]: Partial parsing: updated file: itm327://models/warehouse/fct_daily_stocks.sql
+[0m04:08:21.366689 [debug] [Dummy-1   ]: Partial parsing: updated file: itm327://models/warehouse/dim_news.sql
+[0m04:08:21.367321 [debug] [Dummy-1   ]: Partial parsing: updated file: itm327://models/warehouse/dim_symbols.sql
+[0m04:08:21.367851 [debug] [Dummy-1   ]: Partial parsing: updated file: itm327://models/warehouse/dim_weather_cities.sql
+[0m04:08:21.368333 [debug] [Dummy-1   ]: Partial parsing: updated file: itm327://models/warehouse/fct_daily_weather.sql
+[0m04:08:22.191373 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m04:08:22.193684 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m04:08:22.242559 [info ] [Dummy-1   ]: Found 12 models, 64 data tests, 3 sources, 477 macros
+[0m04:08:22.245828 [info ] [Dummy-1   ]: 
+[0m04:08:22.246413 [info ] [Dummy-1   ]: Concurrency: 1 threads (target='prod')
+[0m04:08:22.246852 [info ] [Dummy-1   ]: 
+[0m04:08:22.247691 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m04:08:22.254448 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_PROJECT_DB'
+[0m04:08:22.339717 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB"
+[0m04:08:22.340320 [debug] [ThreadPool]: On list_PROJECT_DB: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "connection_name": "list_PROJECT_DB"} */
+show terse schemas in database PROJECT_DB
+    limit 10000
+[0m04:08:22.340821 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m04:08:22.743063 [debug] [ThreadPool]: SQL status: SUCCESS 4 in 0.402 seconds
+[0m04:08:22.747977 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_PROJECT_DB_MODELED'
+[0m04:08:22.760822 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_MODELED"
+[0m04:08:22.761376 [debug] [ThreadPool]: On list_PROJECT_DB_MODELED: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "connection_name": "list_PROJECT_DB_MODELED"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m04:08:22.761831 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m04:08:23.172908 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.411 seconds
+[0m04:08:23.177552 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_MODELED"
+[0m04:08:23.178095 [debug] [ThreadPool]: On list_PROJECT_DB_MODELED: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "connection_name": "list_PROJECT_DB_MODELED"} */
+show objects in PROJECT_DB.MODELED
+    limit 10000
+    
+;
+[0m04:08:23.393101 [debug] [ThreadPool]: SQL status: SUCCESS 119 in 0.214 seconds
+[0m04:08:23.398457 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_MODELED"
+[0m04:08:23.399041 [debug] [ThreadPool]: On list_PROJECT_DB_MODELED: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "connection_name": "list_PROJECT_DB_MODELED"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m04:08:23.469960 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.070 seconds
+[0m04:08:23.510616 [debug] [Thread-2 (]: Began running node model.itm327.dim_date
+[0m04:08:23.511515 [info ] [Thread-2 (]: 1 of 6 START sql table model MODELED.dim_date_ABRAHAMA ......................... [RUN]
+[0m04:08:23.512278 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_PROJECT_DB_MODELED, now model.itm327.dim_date)
+[0m04:08:23.512815 [debug] [Thread-2 (]: Began compiling node model.itm327.dim_date
+[0m04:08:23.521071 [debug] [Thread-2 (]: Writing injected SQL for node "model.itm327.dim_date"
+[0m04:08:23.521913 [debug] [Thread-2 (]: Began executing node model.itm327.dim_date
+[0m04:08:23.647572 [debug] [Thread-2 (]: Writing runtime sql for node "model.itm327.dim_date"
+[0m04:08:23.650570 [debug] [Thread-2 (]: Using snowflake connection "model.itm327.dim_date"
+[0m04:08:23.651567 [debug] [Thread-2 (]: On model.itm327.dim_date: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "model.itm327.dim_date"} */
+create or replace transient table PROJECT_DB.MODELED.dim_date_ABRAHAMA
+         as
+        (-- ============================================================
+-- dim_date
+-- Dimension table: one row per calendar date
+-- Grain: DATE_KEY
+-- Source: generated — no source table needed
+-- ============================================================
+--
+-- The date dimension is the backbone of your data warehouse.
+-- Every fact table (fct_daily_stocks, fct_daily_weather) and
+-- every dimension with a date attribute (dim_news) joins through
+-- this table. It is what connects all your models together.
+--
+-- Unlike every other model in this project, dim_date is not built
+-- from a source table — it is generated using Snowflake's GENERATOR
+-- function which produces a sequence of rows you convert to dates.
+--
+-- WORKING EXAMPLE — adapt the date range to fit your dataset:
+-- TODO: Change the start date and ROWCOUNT to match your data range
+--       Check the earliest and latest dates in your RAW tables first
+
+WITH date_spine AS (
+    SELECT
+        DATEADD(DAY, SEQ4(), '2026-09-15'::DATE) AS full_date
+    FROM TABLE(GENERATOR(ROWCOUNT => 365 * 5))
+),
+
+calendar_dates AS (
+    SELECT
+        TO_NUMBER(TO_CHAR(full_date, 'YYYYMMDD')) AS date_key,
+        full_date,
+
+        DAYNAME(full_date)                        AS day_of_week_name,
+        DAYOFWEEKISO(full_date)                   AS day_of_week_num,
+        DAY(full_date)                            AS day_of_month,
+
+        WEEKOFYEAR(full_date)                     AS week_of_year,
+        MONTH(full_date)                          AS month_num,
+        MONTHNAME(full_date)                      AS month_name,
+        QUARTER(full_date)                        AS quarter,
+        YEAR(full_date)                           AS year,
+
+        DAYOFWEEKISO(full_date) IN (6, 7)         AS is_weekend,
+        DAYOFWEEKISO(full_date) NOT in (6, 7)     AS is_weekday,
+        DAYOFWEEKISO(full_date) NOT IN (6, 7)     AS is_trading_day,
+        full_date = LAST_DAY(full_date, 'MONTH')  AS is_month_end,
+        full_date = LAST_DAY(full_date, 'QUARTER') AS is_quarter_end
+
+    FROM date_spine
+    WHERE full_date <= CURRENT_DATE() + INTERVAL '1 YEAR'
+)
+
+SELECT
+    0                       AS date_key,
+    '1900-01-01'::DATE      AS full_date,
+    'Unknown'               AS day_of_week_name,
+    0                       as day_of_week_num,
+    0                       AS day_of_month,
+    0                       AS week_of_year,
+    0                       AS month_num,
+    'Unknown'               AS month_name,
+    0                       AS quarter,
+    0                       AS year,
+    FALSE                   AS is_weekend,
+    FALSE                   AS is_weekday,
+    FALSE                   AS is_trading_day,
+    FALSE                   AS is_month_end,
+    FALSE                   AS is_quarter_end
+
+UNION ALL
+
+SELECT *
+FROM calendar_dates
+
+-- ============================================================
+-- HOW GENERATOR WORKS:
+--   TABLE(GENERATOR(ROWCOUNT => N)) produces N rows
+--   SEQ4() assigns each row a sequential integer starting at 0
+--   DATEADD adds that integer as days to your start date
+--   The WHERE clause trims the end so you don't generate
+--   unnecessary future dates beyond what you need
+--
+-- HOW TO FIND YOUR DATE RANGE:
+--   Run this in Snowflake to check your source data:
+--
+--   SELECT MIN(TRADE_DATE), MAX(TRADE_DATE) FROM RAW.LASTN_FI_STOCKS;
+--   SELECT MIN(DATE), MAX(DATE) FROM RAW.LASTN_FI_WEATHER;
+--
+-- TODO: Add additional calendar attributes that would be useful
+--       for your analysis (e.g., IS_MONTH_END, IS_QUARTER_END,
+--       FISCAL_YEAR if relevant to your business questions)
+-- ============================================================
+        );
+[0m04:08:24.519535 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.867 seconds
+[0m04:08:24.546883 [info ] [Thread-2 (]: 1 of 6 OK created sql table model MODELED.dim_date_ABRAHAMA .................... [[32mSUCCESS 1[0m in 1.03s]
+[0m04:08:24.547806 [debug] [Thread-2 (]: Finished running node model.itm327.dim_date
+[0m04:08:24.548442 [debug] [Thread-2 (]: Began running node model.itm327.dim_symbols
+[0m04:08:24.549263 [info ] [Thread-2 (]: 2 of 6 START sql table model MODELED.dim_symbols_ABRAHAMA ...................... [RUN]
+[0m04:08:24.549935 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.itm327.dim_date, now model.itm327.dim_symbols)
+[0m04:08:24.550413 [debug] [Thread-2 (]: Began compiling node model.itm327.dim_symbols
+[0m04:08:24.555687 [debug] [Thread-2 (]: Writing injected SQL for node "model.itm327.dim_symbols"
+[0m04:08:24.556486 [debug] [Thread-2 (]: Began executing node model.itm327.dim_symbols
+[0m04:08:24.561680 [debug] [Thread-2 (]: Writing runtime sql for node "model.itm327.dim_symbols"
+[0m04:08:24.564168 [debug] [Thread-2 (]: Using snowflake connection "model.itm327.dim_symbols"
+[0m04:08:24.564935 [debug] [Thread-2 (]: On model.itm327.dim_symbols: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "model.itm327.dim_symbols"} */
+create or replace transient table PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
+         as
+        (-- ============================================================
+-- dim_symbols
+-- Dimension table: one row per unique stock symbol
+-- Grain: SYMBOL
+-- Source: PROJECT_DB.MODELED.raw_stocks_ABRAHAMA
+-- ============================================================
+--
+-- Contains descriptive attributes about each ticker derived from
+-- the full trading history in your dataset. Marts join against
+-- this table to enrich stock performance data with symbol-level
+-- context such as all-time highs and historical averages.
+--
+-- In a production DW you would enrich this with a reference API
+-- (e.g., company name, sector, market cap). For this project
+-- derive what you can from the data you have.
+--
+-- COLUMNS TO BUILD:
+--
+--   Key:
+--     SYMBOL
+--
+--   Date range this symbol appears in your dataset:
+--     FIRST_SEEN_DATE     — earliest TRADE_DATE for this symbol
+--     LAST_SEEN_DATE      — latest TRADE_DATE for this symbol
+--     TOTAL_TRADING_DAYS  — count of trading days in your dataset
+--
+--   Price statistics across the full history:
+--     ALL_TIME_HIGH    — highest HIGH value ever recorded
+--     ALL_TIME_LOW     — lowest LOW value ever recorded
+--     AVG_CLOSE_PRICE  — average closing price across all days
+--
+--   Volume:
+--     AVG_DAILY_VOLUME  — average trading volume (useful for filtering
+--                         inactive tickers)
+--
+-- HINT:
+--   This table has one row per SYMBOL. Think about what that means
+--   for your GROUP BY and which functions collapse multiple trading
+--   days into a single descriptive row.
+--
+-- HINT:
+--   ALL_TIME_HIGH is used downstream in the DA mart to calculate
+--   how far each day's close is from the peak. Make sure your
+--   aggregation captures the true maximum across all history.
+--
+-- ============================================================
+
+-- TODO: Write your SELECT statement below
+WITH symbol_stats AS (
+    SELECT
+        symbol,
+        MIN(trade_date) AS first_seen_date,
+        MAX(trade_date) AS last_seen_date,
+        COUNT(*) AS total_trading_days,
+        MAX(high) AS all_time_high,
+        MIN(low) AS all_time_low,
+        AVG(close) AS avg_close_price,
+        AVG(volume) AS avg_daily_volume
+
+    FROM PROJECT_DB.MODELED.raw_stocks_ABRAHAMA
+    GROUP BY symbol
+),
+
+numbered_symbols AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY symbol) AS symbol_key,
+        symbol,
+        first_seen_date,
+        last_seen_date,
+        total_trading_days,
+        all_time_high,
+        all_time_low,
+        avg_close_price,
+        avg_daily_volume
+
+    FROM symbol_stats
+)
+
+SELECT
+    0                  AS symbol_key,
+    'Unknown'          AS symbol,
+    '1900-01-01'::DATE AS first_seen_date,
+    '1900-01-01'::DATE AS last_seen_date,
+    0                  AS total_trading_days,
+    0                  AS all_time_high,
+    0                  AS all_time_low,
+    0                  AS avg_close_price,
+    0                  AS avg_daily_volume
+
+UNION ALL
+
+SELECT
+    symbol_key,
+    symbol,
+    first_seen_date,
+    last_seen_date,
+    total_trading_days,
+    all_time_high,
+    all_time_low,
+    avg_close_price,
+    avg_daily_volume
+
+FROM numbered_symbols
+        );
+[0m04:08:25.651519 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.086 seconds
+[0m04:08:25.654373 [info ] [Thread-2 (]: 2 of 6 OK created sql table model MODELED.dim_symbols_ABRAHAMA ................. [[32mSUCCESS 1[0m in 1.10s]
+[0m04:08:25.655258 [debug] [Thread-2 (]: Finished running node model.itm327.dim_symbols
+[0m04:08:25.655911 [debug] [Thread-2 (]: Began running node model.itm327.dim_weather_cities
+[0m04:08:25.656927 [info ] [Thread-2 (]: 3 of 6 START sql table model MODELED.dim_weather_cities_ABRAHAMA ............... [RUN]
+[0m04:08:25.657583 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.itm327.dim_symbols, now model.itm327.dim_weather_cities)
+[0m04:08:25.658070 [debug] [Thread-2 (]: Began compiling node model.itm327.dim_weather_cities
+[0m04:08:25.663323 [debug] [Thread-2 (]: Writing injected SQL for node "model.itm327.dim_weather_cities"
+[0m04:08:25.664135 [debug] [Thread-2 (]: Began executing node model.itm327.dim_weather_cities
+[0m04:08:25.670913 [debug] [Thread-2 (]: Writing runtime sql for node "model.itm327.dim_weather_cities"
+[0m04:08:25.673831 [debug] [Thread-2 (]: Using snowflake connection "model.itm327.dim_weather_cities"
+[0m04:08:25.674634 [debug] [Thread-2 (]: On model.itm327.dim_weather_cities: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "model.itm327.dim_weather_cities"} */
+create or replace transient table PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA
+         as
+        (-- ============================================================
+-- dim_weather_cities
+-- Dimension table: one row per financial hub city
+-- Grain: CITY
+-- Source: PROJECT_DB.MODELED.raw_weather_ABRAHAMA
+-- ============================================================
+--
+-- Contains climatological statistics for each city tracked by
+-- your weather pipeline. Marts that analyze market performance
+-- by geography join against this table to compare current
+-- conditions against historical norms for that city.
+--
+-- COLUMNS TO BUILD:
+--
+--   Key:
+--     CITY
+--
+--   Date range this city appears in your weather data:
+--     FIRST_OBSERVATION_DATE  — earliest DATE for this city
+--     LAST_OBSERVATION_DATE   — latest DATE for this city
+--     TOTAL_OBSERVATION_DAYS  — count of observation days
+--
+--   Typical conditions (averages across the full history):
+--     AVG_MAX_TEMP      — round to 2 decimal places
+--     AVG_MIN_TEMP      — round to 2 decimal places
+--     AVG_DAILY_PRECIP  — round to 2 decimal places
+--     AVG_MAX_WIND      — round to 2 decimal places
+--
+--   Extreme conditions:
+--     HOTTEST_DAY_TEMP    — highest MAX_TEMP ever recorded
+--     COLDEST_DAY_TEMP    — lowest MIN_TEMP ever recorded
+--     WETTEST_DAY_PRECIP  — highest single day precipitation
+--
+-- HINT:
+--   Like dim_symbols, this table collapses many daily rows into
+--   one descriptive row per CITY. The average columns become the
+--   "normal" baseline that your weather mart uses to calculate
+--   how much today's conditions deviate from historical norms.
+--
+-- HINT:
+--   Add a city-to-exchange mapping if you want to associate each
+--   city with a specific stock exchange (e.g., New York → NYSE/NASDAQ).
+--
+-- ============================================================
+
+-- TODO: Write your SELECT statement below
+With city_stats AS(
+SELECT
+    city, 
+    min(date) as first_observation_date,
+    max(date) as last_observation_date,
+    count(*) as total_observation_days,
+    round(avg(max_temp),2) as avg_max_temp,
+    round(avg(min_temp),2) as avg_min_temp,
+    round(avg(precip), 2) as avg_daily_precip,
+    round(avg(max_wind),2) as avg_max_wind,
+
+    max(max_temp) as hottest_day_temp,
+    min(min_temp) as coldest_day_temp,
+    max(precip) as wettest_day_precip
+
+FROM PROJECT_DB.MODELED.raw_weather_ABRAHAMA
+   GROUP BY city
+),
+
+numbered_cities AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY city) AS city_key,
+        city,
+        first_observation_date,
+        last_observation_date,
+        total_observation_days,
+        avg_max_temp,
+        avg_min_temp,
+        avg_daily_precip,
+        avg_max_wind,
+        hottest_day_temp,
+        coldest_day_temp,
+        wettest_day_precip
+    FROM city_stats
+)
+
+SELECT
+    0                       AS city_key,
+    'Unknown'               AS city,
+    '1900-01-01'::DATE      AS first_observation_date,
+    '1900-01-01'::DATE      AS last_observation_date,
+    0                       AS total_observation_days,
+    0                       AS avg_max_temp,
+    0                       AS avg_min_temp,
+    0                       as avg_daily_precip,
+    0                       AS avg_max_wind,
+    0                       AS hottest_day_temp,
+    0                       AS coldest_day_temp,
+    0                       AS wettest_day_precip
+
+UNION ALL
+
+select
+    city_key,
+    city,
+    first_observation_date,
+    last_observation_date,
+    total_observation_days,
+    avg_max_temp,
+    avg_min_temp,
+    avg_daily_precip,
+    avg_max_wind,
+    hottest_day_temp,
+    coldest_day_temp,
+    wettest_day_precip
+FROM numbered_cities
+        );
+[0m04:08:26.519846 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.844 seconds
+[0m04:08:26.522662 [info ] [Thread-2 (]: 3 of 6 OK created sql table model MODELED.dim_weather_cities_ABRAHAMA .......... [[32mSUCCESS 1[0m in 0.86s]
+[0m04:08:26.523526 [debug] [Thread-2 (]: Finished running node model.itm327.dim_weather_cities
+[0m04:08:26.524160 [debug] [Thread-2 (]: Began running node model.itm327.dim_news
+[0m04:08:26.525209 [info ] [Thread-2 (]: 4 of 6 START sql table model MODELED.dim_news_ABRAHAMA ......................... [RUN]
+[0m04:08:26.525884 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.itm327.dim_weather_cities, now model.itm327.dim_news)
+[0m04:08:26.526354 [debug] [Thread-2 (]: Began compiling node model.itm327.dim_news
+[0m04:08:26.532269 [debug] [Thread-2 (]: Writing injected SQL for node "model.itm327.dim_news"
+[0m04:08:26.533090 [debug] [Thread-2 (]: Began executing node model.itm327.dim_news
+[0m04:08:26.538116 [debug] [Thread-2 (]: Writing runtime sql for node "model.itm327.dim_news"
+[0m04:08:26.540747 [debug] [Thread-2 (]: Using snowflake connection "model.itm327.dim_news"
+[0m04:08:26.541530 [debug] [Thread-2 (]: On model.itm327.dim_news: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "model.itm327.dim_news"} */
+create or replace transient table PROJECT_DB.MODELED.dim_news_ABRAHAMA
+         as
+        (-- ============================================================
+-- dim_news
+-- Dimension table: one row per news article
+-- Grain: ID (unique article identifier)
+-- Source: PROJECT_DB.MODELED.raw_news_ABRAHAMA
+-- ============================================================
+--
+-- News articles are dimension data — they are rich with descriptive
+-- string attributes (headline, category, source, summary) and contain
+-- very few numeric measures. This makes them a natural dimension.
+--
+-- This table preserves one clean row per article. The aggregation
+-- of news articles up to SYMBOL + DATE grain happens in the mart
+-- layer, not here — different marts may aggregate news differently.
+--
+-- JOIN KEYS (how this table connects to the rest of the warehouse):
+--
+--   → dim_date      via DATE_KEY  (cast PUBLISHED_AT to DATE)
+--   → dim_symbols   via SYMBOL    (from RELATED column in raw_news)
+--   → fct_daily_stocks via SYMBOL + DATE_KEY (in the mart layer)
+--
+-- COLUMNS TO BUILD:
+--
+--   Key:
+--     ID  — unique article identifier
+--
+--   Foreign keys:
+--     SYMBOL    — stock ticker this article is about
+--                 Hint: sourced from RELATED in raw_news
+--                 Apply the same TRIM(UPPER()) standardization as raw_stocks
+--     DATE_KEY  — calendar date of publication (cast PUBLISHED_AT to DATE)
+--                 Joins to dim_date
+--
+--   Descriptive attributes:
+--     PUBLISHED_AT  — full publication datetime (cast to TIMESTAMP)
+--     HEADLINE      — article headline
+--     CATEGORY      — type of news coverage
+--     SOURCE        — publisher name
+--     SUMMARY       — article summary
+--     URL           — link to full article
+--
+-- MART HINT:
+--   In your DA mart and DS mart, you will aggregate this table to
+--   SYMBOL + DATE_KEY grain using LISTAGG for HEADLINE before joining
+--   to fct_daily_stocks. The LISTAGG string is what Cortex SENTIMENT()
+--   will consume in your DS mart — it expects a string, not an array.
+--
+-- ============================================================
+
+-- TODO: Write your SELECT statement below
+WITH standardized_news AS(
+    SELECT 
+        id,
+        TRIM(UPPER(related)) AS symbol, 
+        datetime::DATE as published_date,
+        datetime::TIMESTAMP_LTZ AS published_at,
+        headline,
+        category,
+        source,
+        summary,
+        url 
+
+    FROM PROJECT_DB.MODELED.raw_news_ABRAHAMA
+),
+
+numbered_news AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY n.id) AS news_key,
+        COALESCE(s.symbol_key, 0) AS symbol_key,
+        COALESCE(d.date_key, 0) AS date_key,
+
+        n.id,
+        n.symbol,
+        n.published_date,
+        n.published_at,
+        n.headline,
+        n.category,
+        n.source,
+        n.summary,
+        n.url
+
+    FROM standardized_news as n
+
+    LEFT JOIN PROJECT_DB.MODELED.dim_symbols_ABRAHAMA AS s
+        ON n.symbol = s.symbol
+
+    LEFT JOIN PROJECT_DB.MODELED.dim_date_ABRAHAMA AS d
+        ON n.published_date = d.full_date
+)
+
+select
+    0 as            news_key,
+    0 AS            symbol_key, 
+    0 AS            date_key, 
+    'Unknown' AS    id,
+    'Unknown' AS    symbol,
+    '1900-01-01'::DATE AS published_date,
+    '1900-01-01'::TIMESTAMP_LTZ AS published_at,
+    'Unknown' AS    headline,
+    'Unknown' AS    category,
+    'Unknown' AS    source,
+    'Unknown' AS    summary,
+    'Unknown' AS    url
+
+UNION ALL
+
+SELECT
+    news_key,
+    symbol_key,
+    date_key,
+    id,
+    symbol,
+    published_date,
+    published_at,
+    headline,
+    category,
+    source,
+    summary, 
+    url
+
+FROM numbered_news
+        );
+[0m04:08:28.106340 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 1.564 seconds
+[0m04:08:28.109376 [info ] [Thread-2 (]: 4 of 6 OK created sql table model MODELED.dim_news_ABRAHAMA .................... [[32mSUCCESS 1[0m in 1.58s]
+[0m04:08:28.110173 [debug] [Thread-2 (]: Finished running node model.itm327.dim_news
+[0m04:08:28.110812 [debug] [Thread-2 (]: Began running node model.itm327.fct_daily_stocks
+[0m04:08:28.111688 [info ] [Thread-2 (]: 5 of 6 START sql table model MODELED.fct_daily_stocks_ABRAHAMA ................. [RUN]
+[0m04:08:28.112357 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.itm327.dim_news, now model.itm327.fct_daily_stocks)
+[0m04:08:28.112821 [debug] [Thread-2 (]: Began compiling node model.itm327.fct_daily_stocks
+[0m04:08:28.118300 [debug] [Thread-2 (]: Writing injected SQL for node "model.itm327.fct_daily_stocks"
+[0m04:08:28.119095 [debug] [Thread-2 (]: Began executing node model.itm327.fct_daily_stocks
+[0m04:08:28.124160 [debug] [Thread-2 (]: Writing runtime sql for node "model.itm327.fct_daily_stocks"
+[0m04:08:28.125983 [debug] [Thread-2 (]: Using snowflake connection "model.itm327.fct_daily_stocks"
+[0m04:08:28.126696 [debug] [Thread-2 (]: On model.itm327.fct_daily_stocks: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "model.itm327.fct_daily_stocks"} */
+create or replace transient table PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+         as
+        (-- ============================================================
+-- fct_daily_stocks
+-- Fact table: one row per stock symbol per trading day
+-- Grain: SYMBOL + TRADE_DATE
+-- Source: PROJECT_DB.MODELED.raw_stocks_ABRAHAMA
+-- ============================================================
+--
+-- This is the central price fact table of your data warehouse.
+-- It contains stock price data and derived price metrics only.
+-- News data lives in its own warehouse models (dim_news, fct_daily_news)
+-- and is joined to this table at the mart layer.
+--
+-- Marts must reference this table via ref() — never reach back
+-- to staging directly.
+--
+-- COLUMNS TO BUILD:
+--
+--   Keys:
+--     SYMBOL, TRADE_DATE
+--
+--   Price metrics (from raw_stocks):
+--     OPEN, HIGH, LOW, CLOSE, VOLUME
+--
+--   Derived price metrics (calculate here so marts don't repeat logic):
+--     DAILY_RANGE   — the spread between HIGH and LOW
+--     DAILY_CHANGE  — the difference between CLOSE and OPEN
+--     PCT_CHANGE    — DAILY_CHANGE as a percentage of OPEN (round to 4 decimals)
+--                     Hint: guard against division by zero
+--     DIRECTION     — 'UP', 'DOWN', or 'FLAT' based on CLOSE vs OPEN
+--
+-- HINT:
+--   This model has no JOIN and no aggregation — one row in raw_stocks
+--   produces one row here. Focus on getting the derived metrics right.
+--   The DIRECTION CASE statement will be tested in Sprint 6.
+--
+-- ============================================================
+
+-- TODO: Write your SELECT statement below
+SELECT
+    COALESCE(s.symbol_key, 0) AS symbol_key,
+    COALESCE(d.date_key, 0) AS date_key,
+
+    r.symbol,
+    r.trade_date,
+    r.open,
+    r.high,
+    r.low,
+    r.close,
+    r.volume,
+
+    r.high - r.low AS daily_range,
+    r.close - r.open AS daily_change,
+
+    ROUND(
+        ((r.close - r.open) / NULLIF(r.open, 0)) * 100,
+        4
+    ) AS pct_change,
+
+    CASE
+        WHEN r.close > r.open THEN 'UP'
+        WHEN r.close < r.open THEN 'DOWN'
+        ELSE 'FLAT'
+    END AS direction
+
+FROM PROJECT_DB.MODELED.raw_stocks_ABRAHAMA AS r
+
+LEFT JOIN PROJECT_DB.MODELED.dim_symbols_ABRAHAMA AS s
+    ON r.symbol = s.symbol
+
+LEFT JOIN PROJECT_DB.MODELED.dim_date_ABRAHAMA AS d
+    ON r.trade_date = d.full_date
+        );
+[0m04:08:28.985573 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.858 seconds
+[0m04:08:28.991116 [info ] [Thread-2 (]: 5 of 6 OK created sql table model MODELED.fct_daily_stocks_ABRAHAMA ............ [[32mSUCCESS 1[0m in 0.88s]
+[0m04:08:28.992013 [debug] [Thread-2 (]: Finished running node model.itm327.fct_daily_stocks
+[0m04:08:28.992657 [debug] [Thread-2 (]: Began running node model.itm327.fct_daily_weather
+[0m04:08:28.993452 [info ] [Thread-2 (]: 6 of 6 START sql table model MODELED.fct_daily_weather_ABRAHAMA ................ [RUN]
+[0m04:08:28.994109 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.itm327.fct_daily_stocks, now model.itm327.fct_daily_weather)
+[0m04:08:28.994619 [debug] [Thread-2 (]: Began compiling node model.itm327.fct_daily_weather
+[0m04:08:29.000124 [debug] [Thread-2 (]: Writing injected SQL for node "model.itm327.fct_daily_weather"
+[0m04:08:29.000992 [debug] [Thread-2 (]: Began executing node model.itm327.fct_daily_weather
+[0m04:08:29.006235 [debug] [Thread-2 (]: Writing runtime sql for node "model.itm327.fct_daily_weather"
+[0m04:08:29.007905 [debug] [Thread-2 (]: Using snowflake connection "model.itm327.fct_daily_weather"
+[0m04:08:29.008621 [debug] [Thread-2 (]: On model.itm327.fct_daily_weather: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "model.itm327.fct_daily_weather"} */
+create or replace transient table PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+         as
+        (-- ============================================================
+-- fct_daily_weather
+-- Fact table: one row per city per observation day
+-- Grain: CITY + DATE
+-- Source: PROJECT_DB.MODELED.raw_weather_ABRAHAMA
+-- ============================================================
+--
+-- Accepts cleaned weather readings from staging into the warehouse
+-- layer. This is the simplest fact table in the project — it is
+-- largely a pass-through from staging with the grain explicitly
+-- defined. Marts that need weather data must reference this table
+-- via ref(), never reach back to raw_weather directly.
+--
+-- COLUMNS TO BUILD:
+--
+--   Keys:
+--     DATE, CITY
+--
+--   Weather measurements (from raw_weather):
+--     MAX_TEMP, MIN_TEMP, PRECIP, MAX_WIND
+--
+-- HINT:
+--   Unlike fct_daily_stocks, this fact table does not require a JOIN
+--   or aggregation. Focus on selecting and naming your columns clearly.
+--   If your weather pipeline adds new columns (e.g., humidity, UV index)
+--   add them here so marts inherit them automatically.
+--
+-- ============================================================
+
+-- TODO: Write your SELECT statement below
+SELECT
+    COALESCE(c.city_key, 0) AS city_key,
+    COALESCE(d.date_key, 0) AS date_key,
+
+    r.date,
+    r.city,
+    r.max_temp,
+    r.min_temp,
+    r.precip,
+    r.max_wind
+
+FROM PROJECT_DB.MODELED.raw_weather_ABRAHAMA AS r
+
+LEFT JOIN PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA AS c
+    ON r.city = c.city
+
+LEFT JOIN PROJECT_DB.MODELED.dim_date_ABRAHAMA AS d
+    ON r.date = d.full_date
+        );
+[0m04:08:29.828697 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.819 seconds
+[0m04:08:29.831657 [info ] [Thread-2 (]: 6 of 6 OK created sql table model MODELED.fct_daily_weather_ABRAHAMA ........... [[32mSUCCESS 1[0m in 0.84s]
+[0m04:08:29.832474 [debug] [Thread-2 (]: Finished running node model.itm327.fct_daily_weather
+[0m04:08:29.835383 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m04:08:29.836126 [debug] [Dummy-1   ]: Connection 'list_PROJECT_DB' was left open.
+[0m04:08:29.836643 [debug] [Dummy-1   ]: On list_PROJECT_DB: Close
+[0m04:08:29.837076 [debug] [Dummy-1   ]: Connection 'model.itm327.fct_daily_weather' was left open.
+[0m04:08:29.837509 [debug] [Dummy-1   ]: On model.itm327.fct_daily_weather: Close
+[0m04:08:29.838082 [info ] [Dummy-1   ]: 
+[0m04:08:29.838591 [info ] [Dummy-1   ]: Finished running 6 table models in 0 hours 0 minutes and 7.59 seconds (7.59s).
+[0m04:08:29.840132 [debug] [Dummy-1   ]: Command end result
+[0m04:08:29.878265 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m04:08:29.880800 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m04:08:29.887514 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m04:08:29.888058 [info ] [Dummy-1   ]: 
+[0m04:08:29.888669 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m04:08:29.889125 [info ] [Dummy-1   ]: 
+[0m04:08:29.889604 [info ] [Dummy-1   ]: Done. PASS=6 WARN=0 ERROR=0 SKIP=0 TOTAL=6
+[0m04:08:29.891545 [debug] [Dummy-1   ]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 9.730437, "process_in_blocks": "0", "process_kernel_time": 0.94, "process_mem_max_rss": "501380", "process_out_blocks": "0", "process_user_time": 5.06}
+[0m04:08:29.892263 [debug] [Dummy-1   ]: Command `cli run` succeeded at 04:08:29.891979 after 9.73 seconds
+[0m04:08:29.892863 [debug] [Dummy-1   ]: Flushing usage events
+
+
+============================== 04:12:10.840526 | 447192f8-add0-4db2-a9bd-c4313bbfe49f ==============================
+[0m04:12:10.840526 [info ] [Dummy-1   ]: Running with dbt=1.9.4
+[0m04:12:10.841330 [debug] [Dummy-1   ]: running dbt with arguments {'printer_width': '80', 'indirect_selection': 'eager', 'write_json': 'True', 'log_cache_events': 'False', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error': 'None', 'debug': 'False', 'profiles_dir': '/tmp/dbt_effective_profiles_yh3bq9z7', 'log_path': '/tmp/dbt/logs', 'fail_fast': 'False', 'version_check': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'no_print': 'None', 'quiet': 'False', 'empty': 'None', 'log_format': 'default', 'static_parser': 'True', 'invocation_command': 'dbt ', 'introspect': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptions(include=[], exclude=[])', 'send_anonymous_usage_stats': 'False'}
+[0m04:12:11.026360 [info ] [Dummy-1   ]: State adapter: dbt-state v0.0.0 is disabled
+[0m04:12:11.113680 [info ] [Dummy-1   ]: Registered adapter: snowflake=1.9.2
+[0m04:12:11.670291 [debug] [Dummy-1   ]: checksum: 6d8301ed5f8f0471e249cbcc8805b42bc5f78a9b258cb4e5c4b012c6ace116b4, vars: {}, profile: , target: prod, version: 1.9.4
+[0m04:12:11.949729 [debug] [Dummy-1   ]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m04:12:11.950326 [debug] [Dummy-1   ]: Partial parsing enabled, no changes found, skipping parsing
+[0m04:12:12.096388 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m04:12:12.098374 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m04:12:12.159305 [info ] [Dummy-1   ]: Found 12 models, 64 data tests, 3 sources, 477 macros
+[0m04:12:12.163242 [info ] [Dummy-1   ]: 
+[0m04:12:12.163797 [info ] [Dummy-1   ]: Concurrency: 1 threads (target='prod')
+[0m04:12:12.164323 [info ] [Dummy-1   ]: 
+[0m04:12:12.165114 [debug] [Dummy-1   ]: Acquiring new snowflake connection 'master'
+[0m04:12:12.171671 [debug] [ThreadPool]: Acquiring new snowflake connection 'list_PROJECT_DB_MODELED'
+[0m04:12:12.279336 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_MODELED"
+[0m04:12:12.279940 [debug] [ThreadPool]: On list_PROJECT_DB_MODELED: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "connection_name": "list_PROJECT_DB_MODELED"} */
+alter session set quoted_identifiers_ignore_case = false;
+[0m04:12:12.280539 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m04:12:13.210434 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.930 seconds
+[0m04:12:13.214831 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_MODELED"
+[0m04:12:13.215350 [debug] [ThreadPool]: On list_PROJECT_DB_MODELED: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "connection_name": "list_PROJECT_DB_MODELED"} */
+show objects in PROJECT_DB.MODELED
+    limit 10000
+    
+;
+[0m04:12:13.463435 [debug] [ThreadPool]: SQL status: SUCCESS 119 in 0.247 seconds
+[0m04:12:13.468522 [debug] [ThreadPool]: Using snowflake connection "list_PROJECT_DB_MODELED"
+[0m04:12:13.469006 [debug] [ThreadPool]: On list_PROJECT_DB_MODELED: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "connection_name": "list_PROJECT_DB_MODELED"} */
+alter session unset quoted_identifiers_ignore_case;
+[0m04:12:13.536278 [debug] [ThreadPool]: SQL status: SUCCESS 1 in 0.067 seconds
+[0m04:12:13.577476 [debug] [Thread-2 (]: Began running node test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719
+[0m04:12:13.578048 [info ] [Thread-2 (]: 1 of 37 START test accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT .. [RUN]
+[0m04:12:13.578699 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_PROJECT_DB_MODELED, now test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719)
+[0m04:12:13.579231 [debug] [Thread-2 (]: Began compiling node test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719
+[0m04:12:13.597401 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719"
+[0m04:12:13.598226 [debug] [Thread-2 (]: Began executing node test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719
+[0m04:12:13.621746 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719"
+[0m04:12:13.623157 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719"
+[0m04:12:13.623741 [debug] [Thread-2 (]: On test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with all_values as (
+
+    select
+        DIRECTION as value_field,
+        count(*) as n_records
+
+    from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+    group by DIRECTION
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'UP','DOWN','FLAT'
+)
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:14.223667 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.599 seconds
+[0m04:12:14.232478 [info ] [Thread-2 (]: 1 of 37 PASS accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT ........ [[32mPASS[0m in 0.65s]
+[0m04:12:14.233451 [debug] [Thread-2 (]: Finished running node test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719
+[0m04:12:14.234030 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd
+[0m04:12:14.234650 [info ] [Thread-2 (]: 2 of 37 START test not_null_dim_date_DATE_KEY .................................. [RUN]
+[0m04:12:14.235262 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.accepted_values_fct_daily_stocks_DIRECTION__UP__DOWN__FLAT.01c8307719, now test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd)
+[0m04:12:14.235733 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd
+[0m04:12:14.243350 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd"
+[0m04:12:14.244084 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd
+[0m04:12:14.247640 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd"
+[0m04:12:14.248728 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd"
+[0m04:12:14.249239 [debug] [Thread-2 (]: On test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE_KEY
+from PROJECT_DB.MODELED.dim_date_ABRAHAMA
+where DATE_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:14.401360 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.151 seconds
+[0m04:12:14.403660 [info ] [Thread-2 (]: 2 of 37 PASS not_null_dim_date_DATE_KEY ........................................ [[32mPASS[0m in 0.17s]
+[0m04:12:14.404476 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd
+[0m04:12:14.405051 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_date_FULL_DATE.71424ca107
+[0m04:12:14.405649 [info ] [Thread-2 (]: 3 of 37 START test not_null_dim_date_FULL_DATE ................................. [RUN]
+[0m04:12:14.406259 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_date_DATE_KEY.03eefde5fd, now test.itm327.not_null_dim_date_FULL_DATE.71424ca107)
+[0m04:12:14.406722 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_date_FULL_DATE.71424ca107
+[0m04:12:14.412261 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_date_FULL_DATE.71424ca107"
+[0m04:12:14.412924 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_date_FULL_DATE.71424ca107
+[0m04:12:14.417802 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_date_FULL_DATE.71424ca107"
+[0m04:12:14.418818 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_date_FULL_DATE.71424ca107"
+[0m04:12:14.419347 [debug] [Thread-2 (]: On test.itm327.not_null_dim_date_FULL_DATE.71424ca107: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_date_FULL_DATE.71424ca107"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select FULL_DATE
+from PROJECT_DB.MODELED.dim_date_ABRAHAMA
+where FULL_DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:14.503279 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.083 seconds
+[0m04:12:14.505580 [info ] [Thread-2 (]: 3 of 37 PASS not_null_dim_date_FULL_DATE ....................................... [[32mPASS[0m in 0.10s]
+[0m04:12:14.506332 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_date_FULL_DATE.71424ca107
+[0m04:12:14.506927 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a
+[0m04:12:14.507546 [info ] [Thread-2 (]: 4 of 37 START test not_null_dim_news_DATE_KEY .................................. [RUN]
+[0m04:12:14.508221 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_date_FULL_DATE.71424ca107, now test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a)
+[0m04:12:14.508707 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a
+[0m04:12:14.514173 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a"
+[0m04:12:14.514888 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a
+[0m04:12:14.518583 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a"
+[0m04:12:14.519618 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a"
+[0m04:12:14.520175 [debug] [Thread-2 (]: On test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE_KEY
+from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+where DATE_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:14.685259 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.164 seconds
+[0m04:12:14.687461 [info ] [Thread-2 (]: 4 of 37 PASS not_null_dim_news_DATE_KEY ........................................ [[32mPASS[0m in 0.18s]
+[0m04:12:14.688246 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a
+[0m04:12:14.688791 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_news_ID.fbc5fa27f3
+[0m04:12:14.689377 [info ] [Thread-2 (]: 5 of 37 START test not_null_dim_news_ID ........................................ [RUN]
+[0m04:12:14.689933 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_news_DATE_KEY.e0cc8e084a, now test.itm327.not_null_dim_news_ID.fbc5fa27f3)
+[0m04:12:14.690367 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_news_ID.fbc5fa27f3
+[0m04:12:14.695505 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_news_ID.fbc5fa27f3"
+[0m04:12:14.696244 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_news_ID.fbc5fa27f3
+[0m04:12:14.699777 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_news_ID.fbc5fa27f3"
+[0m04:12:14.700855 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_news_ID.fbc5fa27f3"
+[0m04:12:14.701345 [debug] [Thread-2 (]: On test.itm327.not_null_dim_news_ID.fbc5fa27f3: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_news_ID.fbc5fa27f3"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select ID
+from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+where ID is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:14.790638 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.089 seconds
+[0m04:12:14.792777 [info ] [Thread-2 (]: 5 of 37 PASS not_null_dim_news_ID .............................................. [[32mPASS[0m in 0.10s]
+[0m04:12:14.793466 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_news_ID.fbc5fa27f3
+[0m04:12:14.794014 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_news_NEWS_KEY.a44827309c
+[0m04:12:14.794614 [info ] [Thread-2 (]: 6 of 37 START test not_null_dim_news_NEWS_KEY .................................. [RUN]
+[0m04:12:14.795196 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_news_ID.fbc5fa27f3, now test.itm327.not_null_dim_news_NEWS_KEY.a44827309c)
+[0m04:12:14.795661 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_news_NEWS_KEY.a44827309c
+[0m04:12:14.802087 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_news_NEWS_KEY.a44827309c"
+[0m04:12:14.802733 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_news_NEWS_KEY.a44827309c
+[0m04:12:14.806152 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_news_NEWS_KEY.a44827309c"
+[0m04:12:14.807129 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_news_NEWS_KEY.a44827309c"
+[0m04:12:14.807605 [debug] [Thread-2 (]: On test.itm327.not_null_dim_news_NEWS_KEY.a44827309c: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_news_NEWS_KEY.a44827309c"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select NEWS_KEY
+from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+where NEWS_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:14.895943 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.088 seconds
+[0m04:12:14.898072 [info ] [Thread-2 (]: 6 of 37 PASS not_null_dim_news_NEWS_KEY ........................................ [[32mPASS[0m in 0.10s]
+[0m04:12:14.898746 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_news_NEWS_KEY.a44827309c
+[0m04:12:14.899308 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6
+[0m04:12:14.899884 [info ] [Thread-2 (]: 7 of 37 START test not_null_dim_news_SYMBOL .................................... [RUN]
+[0m04:12:14.900527 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_news_NEWS_KEY.a44827309c, now test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6)
+[0m04:12:14.900978 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6
+[0m04:12:14.906035 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6"
+[0m04:12:14.906720 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6
+[0m04:12:14.910182 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6"
+[0m04:12:14.911174 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6"
+[0m04:12:14.911698 [debug] [Thread-2 (]: On test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.010825 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.099 seconds
+[0m04:12:15.012831 [info ] [Thread-2 (]: 7 of 37 PASS not_null_dim_news_SYMBOL .......................................... [[32mPASS[0m in 0.11s]
+[0m04:12:15.013519 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6
+[0m04:12:15.014047 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e
+[0m04:12:15.014613 [info ] [Thread-2 (]: 8 of 37 START test not_null_dim_news_SYMBOL_KEY ................................ [RUN]
+[0m04:12:15.015167 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_news_SYMBOL.6117d2b8a6, now test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e)
+[0m04:12:15.015621 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e
+[0m04:12:15.020530 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e"
+[0m04:12:15.021192 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e
+[0m04:12:15.026079 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e"
+[0m04:12:15.027036 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e"
+[0m04:12:15.027539 [debug] [Thread-2 (]: On test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL_KEY
+from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+where SYMBOL_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.118626 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.091 seconds
+[0m04:12:15.120613 [info ] [Thread-2 (]: 8 of 37 PASS not_null_dim_news_SYMBOL_KEY ...................................... [[32mPASS[0m in 0.11s]
+[0m04:12:15.121357 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e
+[0m04:12:15.121905 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d
+[0m04:12:15.122535 [info ] [Thread-2 (]: 9 of 37 START test not_null_dim_symbols_SYMBOL ................................. [RUN]
+[0m04:12:15.123168 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_news_SYMBOL_KEY.6a0eb3377e, now test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d)
+[0m04:12:15.123639 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d
+[0m04:12:15.128509 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d"
+[0m04:12:15.129189 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d
+[0m04:12:15.132637 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d"
+[0m04:12:15.133613 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d"
+[0m04:12:15.134101 [debug] [Thread-2 (]: On test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.296477 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.162 seconds
+[0m04:12:15.298615 [info ] [Thread-2 (]: 9 of 37 PASS not_null_dim_symbols_SYMBOL ....................................... [[32mPASS[0m in 0.18s]
+[0m04:12:15.299344 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d
+[0m04:12:15.299925 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7
+[0m04:12:15.300563 [info ] [Thread-2 (]: 10 of 37 START test not_null_dim_symbols_SYMBOL_KEY ............................ [RUN]
+[0m04:12:15.301188 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_symbols_SYMBOL.7abd8fce7d, now test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7)
+[0m04:12:15.301680 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7
+[0m04:12:15.306951 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7"
+[0m04:12:15.307627 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7
+[0m04:12:15.311201 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7"
+[0m04:12:15.312266 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7"
+[0m04:12:15.312785 [debug] [Thread-2 (]: On test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL_KEY
+from PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
+where SYMBOL_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.396922 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.083 seconds
+[0m04:12:15.399168 [info ] [Thread-2 (]: 10 of 37 PASS not_null_dim_symbols_SYMBOL_KEY .................................. [[32mPASS[0m in 0.10s]
+[0m04:12:15.399925 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7
+[0m04:12:15.400569 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f
+[0m04:12:15.401148 [info ] [Thread-2 (]: 11 of 37 START test not_null_dim_weather_cities_CITY ........................... [RUN]
+[0m04:12:15.401719 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_symbols_SYMBOL_KEY.25709580e7, now test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f)
+[0m04:12:15.402198 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f
+[0m04:12:15.409300 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f"
+[0m04:12:15.410044 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f
+[0m04:12:15.413774 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f"
+[0m04:12:15.414828 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f"
+[0m04:12:15.415373 [debug] [Thread-2 (]: On test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY
+from PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA
+where CITY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.585658 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.170 seconds
+[0m04:12:15.587841 [info ] [Thread-2 (]: 11 of 37 PASS not_null_dim_weather_cities_CITY ................................. [[32mPASS[0m in 0.19s]
+[0m04:12:15.588635 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f
+[0m04:12:15.589197 [debug] [Thread-2 (]: Began running node test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e
+[0m04:12:15.589781 [info ] [Thread-2 (]: 12 of 37 START test not_null_dim_weather_cities_CITY_KEY ....................... [RUN]
+[0m04:12:15.590374 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_weather_cities_CITY.f71898ae8f, now test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e)
+[0m04:12:15.590840 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e
+[0m04:12:15.596589 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e"
+[0m04:12:15.597277 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e
+[0m04:12:15.600767 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e"
+[0m04:12:15.601757 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e"
+[0m04:12:15.602250 [debug] [Thread-2 (]: On test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY_KEY
+from PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA
+where CITY_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.680380 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.077 seconds
+[0m04:12:15.682517 [info ] [Thread-2 (]: 12 of 37 PASS not_null_dim_weather_cities_CITY_KEY ............................. [[32mPASS[0m in 0.09s]
+[0m04:12:15.683273 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e
+[0m04:12:15.683844 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0
+[0m04:12:15.684516 [info ] [Thread-2 (]: 13 of 37 START test not_null_fct_daily_stocks_DATE_KEY ......................... [RUN]
+[0m04:12:15.685125 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_dim_weather_cities_CITY_KEY.2999173d1e, now test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0)
+[0m04:12:15.685599 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0
+[0m04:12:15.693087 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0"
+[0m04:12:15.693808 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0
+[0m04:12:15.697391 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0"
+[0m04:12:15.698412 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0"
+[0m04:12:15.698908 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE_KEY
+from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+where DATE_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.817277 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.118 seconds
+[0m04:12:15.819473 [info ] [Thread-2 (]: 13 of 37 PASS not_null_fct_daily_stocks_DATE_KEY ............................... [[32mPASS[0m in 0.13s]
+[0m04:12:15.820306 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0
+[0m04:12:15.820924 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954
+[0m04:12:15.821504 [info ] [Thread-2 (]: 14 of 37 START test not_null_fct_daily_stocks_DIRECTION ........................ [RUN]
+[0m04:12:15.822092 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_stocks_DATE_KEY.6a66b782e0, now test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954)
+[0m04:12:15.822546 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954
+[0m04:12:15.828176 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954"
+[0m04:12:15.828921 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954
+[0m04:12:15.832384 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954"
+[0m04:12:15.833378 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954"
+[0m04:12:15.833874 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DIRECTION
+from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+where DIRECTION is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:15.917006 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.082 seconds
+[0m04:12:15.919146 [info ] [Thread-2 (]: 14 of 37 PASS not_null_fct_daily_stocks_DIRECTION .............................. [[32mPASS[0m in 0.10s]
+[0m04:12:15.919855 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954
+[0m04:12:15.920519 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9
+[0m04:12:15.921115 [info ] [Thread-2 (]: 15 of 37 START test not_null_fct_daily_stocks_SYMBOL ........................... [RUN]
+[0m04:12:15.921717 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_stocks_DIRECTION.3c901c2954, now test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9)
+[0m04:12:15.922193 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9
+[0m04:12:15.927828 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9"
+[0m04:12:15.928583 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9
+[0m04:12:15.933721 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9"
+[0m04:12:15.934765 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9"
+[0m04:12:15.935275 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL
+from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+where SYMBOL is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:16.031691 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.096 seconds
+[0m04:12:16.033854 [info ] [Thread-2 (]: 15 of 37 PASS not_null_fct_daily_stocks_SYMBOL ................................. [[32mPASS[0m in 0.11s]
+[0m04:12:16.034560 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9
+[0m04:12:16.035108 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9
+[0m04:12:16.035691 [info ] [Thread-2 (]: 16 of 37 START test not_null_fct_daily_stocks_SYMBOL_KEY ....................... [RUN]
+[0m04:12:16.036317 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_stocks_SYMBOL.90f44a8fc9, now test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9)
+[0m04:12:16.036765 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9
+[0m04:12:16.042307 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9"
+[0m04:12:16.043096 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9
+[0m04:12:16.046718 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9"
+[0m04:12:16.047778 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9"
+[0m04:12:16.048380 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select SYMBOL_KEY
+from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+where SYMBOL_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:16.135383 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.086 seconds
+[0m04:12:16.137660 [info ] [Thread-2 (]: 16 of 37 PASS not_null_fct_daily_stocks_SYMBOL_KEY ............................. [[32mPASS[0m in 0.10s]
+[0m04:12:16.138427 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9
+[0m04:12:16.139023 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b
+[0m04:12:16.139638 [info ] [Thread-2 (]: 17 of 37 START test not_null_fct_daily_stocks_TRADE_DATE ....................... [RUN]
+[0m04:12:16.140343 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_stocks_SYMBOL_KEY.5cbbb538f9, now test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b)
+[0m04:12:16.140843 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b
+[0m04:12:16.146383 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b"
+[0m04:12:16.147117 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b
+[0m04:12:16.150785 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b"
+[0m04:12:16.151853 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b"
+[0m04:12:16.152443 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select TRADE_DATE
+from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+where TRADE_DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:16.245326 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.092 seconds
+[0m04:12:16.247733 [info ] [Thread-2 (]: 17 of 37 PASS not_null_fct_daily_stocks_TRADE_DATE ............................. [[32mPASS[0m in 0.11s]
+[0m04:12:16.248564 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b
+[0m04:12:16.249114 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_weather_CITY.77695d2b25
+[0m04:12:16.249695 [info ] [Thread-2 (]: 18 of 37 START test not_null_fct_daily_weather_CITY ............................ [RUN]
+[0m04:12:16.250281 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_stocks_TRADE_DATE.44a515572b, now test.itm327.not_null_fct_daily_weather_CITY.77695d2b25)
+[0m04:12:16.250736 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_weather_CITY.77695d2b25
+[0m04:12:16.257733 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_weather_CITY.77695d2b25"
+[0m04:12:16.258453 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_weather_CITY.77695d2b25
+[0m04:12:16.262104 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_weather_CITY.77695d2b25"
+[0m04:12:16.263144 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_weather_CITY.77695d2b25"
+[0m04:12:16.263810 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_weather_CITY.77695d2b25: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_weather_CITY.77695d2b25"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY
+from PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+where CITY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:16.410972 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.146 seconds
+[0m04:12:16.413243 [info ] [Thread-2 (]: 18 of 37 PASS not_null_fct_daily_weather_CITY .................................. [[32mPASS[0m in 0.16s]
+[0m04:12:16.413979 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_weather_CITY.77695d2b25
+[0m04:12:16.414578 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6
+[0m04:12:16.415218 [info ] [Thread-2 (]: 19 of 37 START test not_null_fct_daily_weather_CITY_KEY ........................ [RUN]
+[0m04:12:16.415863 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_weather_CITY.77695d2b25, now test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6)
+[0m04:12:16.416454 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6
+[0m04:12:16.421937 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6"
+[0m04:12:16.422645 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6
+[0m04:12:16.426347 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6"
+[0m04:12:16.427367 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6"
+[0m04:12:16.427884 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select CITY_KEY
+from PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+where CITY_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:16.517125 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.088 seconds
+[0m04:12:16.519269 [info ] [Thread-2 (]: 19 of 37 PASS not_null_fct_daily_weather_CITY_KEY .............................. [[32mPASS[0m in 0.10s]
+[0m04:12:16.520090 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6
+[0m04:12:16.520704 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef
+[0m04:12:16.521327 [info ] [Thread-2 (]: 20 of 37 START test not_null_fct_daily_weather_DATE ............................ [RUN]
+[0m04:12:16.521916 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_weather_CITY_KEY.3a9a30fac6, now test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef)
+[0m04:12:16.522390 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef
+[0m04:12:16.527778 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef"
+[0m04:12:16.528552 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef
+[0m04:12:16.533723 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef"
+[0m04:12:16.534735 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef"
+[0m04:12:16.535253 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE
+from PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+where DATE is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:16.624889 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.089 seconds
+[0m04:12:16.627050 [info ] [Thread-2 (]: 20 of 37 PASS not_null_fct_daily_weather_DATE .................................. [[32mPASS[0m in 0.11s]
+[0m04:12:16.627781 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef
+[0m04:12:16.628415 [debug] [Thread-2 (]: Began running node test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103
+[0m04:12:16.628996 [info ] [Thread-2 (]: 21 of 37 START test not_null_fct_daily_weather_DATE_KEY ........................ [RUN]
+[0m04:12:16.629566 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_weather_DATE.e72986c2ef, now test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103)
+[0m04:12:16.630014 [debug] [Thread-2 (]: Began compiling node test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103
+[0m04:12:16.635239 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103"
+[0m04:12:16.635894 [debug] [Thread-2 (]: Began executing node test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103
+[0m04:12:16.639530 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103"
+[0m04:12:16.640566 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103"
+[0m04:12:16.641056 [debug] [Thread-2 (]: On test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+
+
+select DATE_KEY
+from PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+where DATE_KEY is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:16.724857 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.083 seconds
+[0m04:12:16.727004 [info ] [Thread-2 (]: 21 of 37 PASS not_null_fct_daily_weather_DATE_KEY .............................. [[32mPASS[0m in 0.10s]
+[0m04:12:16.727753 [debug] [Thread-2 (]: Finished running node test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103
+[0m04:12:16.728402 [debug] [Thread-2 (]: Began running node test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07
+[0m04:12:16.729000 [info ] [Thread-2 (]: 22 of 37 START test relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_ ... [RUN]
+[0m04:12:16.729601 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.not_null_fct_daily_weather_DATE_KEY.b4b5a64103, now test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07)
+[0m04:12:16.730089 [debug] [Thread-2 (]: Began compiling node test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07
+[0m04:12:16.739191 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07"
+[0m04:12:16.739827 [debug] [Thread-2 (]: Began executing node test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07
+[0m04:12:16.744897 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07"
+[0m04:12:16.746126 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07"
+[0m04:12:16.746674 [debug] [Thread-2 (]: On test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select DATE_KEY as from_field
+    from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+    where DATE_KEY is not null
+),
+
+parent as (
+    select DATE_KEY as to_field
+    from PROJECT_DB.MODELED.dim_date_ABRAHAMA
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:17.096748 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.349 seconds
+[0m04:12:17.098892 [info ] [Thread-2 (]: 22 of 37 PASS relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_ ......... [[32mPASS[0m in 0.37s]
+[0m04:12:17.099628 [debug] [Thread-2 (]: Finished running node test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07
+[0m04:12:17.100269 [debug] [Thread-2 (]: Began running node test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570
+[0m04:12:17.100836 [info ] [Thread-2 (]: 23 of 37 START test relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_  [RUN]
+[0m04:12:17.101412 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.relationships_dim_news_DATE_KEY__DATE_KEY__ref_dim_date_.02ab569c07, now test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570)
+[0m04:12:17.101923 [debug] [Thread-2 (]: Began compiling node test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570
+[0m04:12:17.108724 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570"
+[0m04:12:17.109435 [debug] [Thread-2 (]: Began executing node test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570
+[0m04:12:17.113238 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570"
+[0m04:12:17.114551 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570"
+[0m04:12:17.115116 [debug] [Thread-2 (]: On test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select SYMBOL_KEY as from_field
+    from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+    where SYMBOL_KEY is not null
+),
+
+parent as (
+    select SYMBOL_KEY as to_field
+    from PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:17.933892 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.818 seconds
+[0m04:12:17.936096 [info ] [Thread-2 (]: 23 of 37 PASS relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_ .. [[32mPASS[0m in 0.83s]
+[0m04:12:17.936817 [debug] [Thread-2 (]: Finished running node test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570
+[0m04:12:17.937360 [debug] [Thread-2 (]: Began running node test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987
+[0m04:12:17.937919 [info ] [Thread-2 (]: 24 of 37 START test relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_  [RUN]
+[0m04:12:17.938494 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.relationships_dim_news_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.ef2797c570, now test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987)
+[0m04:12:17.939000 [debug] [Thread-2 (]: Began compiling node test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987
+[0m04:12:17.945292 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987"
+[0m04:12:17.945963 [debug] [Thread-2 (]: Began executing node test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987
+[0m04:12:17.949502 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987"
+[0m04:12:17.950727 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987"
+[0m04:12:17.951243 [debug] [Thread-2 (]: On test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select DATE_KEY as from_field
+    from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+    where DATE_KEY is not null
+),
+
+parent as (
+    select DATE_KEY as to_field
+    from PROJECT_DB.MODELED.dim_date_ABRAHAMA
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:18.106073 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.154 seconds
+[0m04:12:18.108008 [info ] [Thread-2 (]: 24 of 37 PASS relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_ . [[32mPASS[0m in 0.17s]
+[0m04:12:18.108769 [debug] [Thread-2 (]: Finished running node test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987
+[0m04:12:18.109319 [debug] [Thread-2 (]: Began running node test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39
+[0m04:12:18.109920 [info ] [Thread-2 (]: 25 of 37 START test relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_  [RUN]
+[0m04:12:18.110513 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.relationships_fct_daily_stocks_DATE_KEY__DATE_KEY__ref_dim_date_.7b1cea4987, now test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39)
+[0m04:12:18.111053 [debug] [Thread-2 (]: Began compiling node test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39
+[0m04:12:18.118393 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39"
+[0m04:12:18.119057 [debug] [Thread-2 (]: Began executing node test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39
+[0m04:12:18.122400 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39"
+[0m04:12:18.123653 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39"
+[0m04:12:18.124246 [debug] [Thread-2 (]: On test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select SYMBOL_KEY as from_field
+    from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+    where SYMBOL_KEY is not null
+),
+
+parent as (
+    select SYMBOL_KEY as to_field
+    from PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:18.287257 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.162 seconds
+[0m04:12:18.289291 [info ] [Thread-2 (]: 25 of 37 PASS relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_  [[32mPASS[0m in 0.18s]
+[0m04:12:18.289973 [debug] [Thread-2 (]: Finished running node test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39
+[0m04:12:18.290506 [debug] [Thread-2 (]: Began running node test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f
+[0m04:12:18.291097 [info ] [Thread-2 (]: 26 of 37 START test relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_  [RUN]
+[0m04:12:18.291660 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.relationships_fct_daily_stocks_SYMBOL_KEY__SYMBOL_KEY__ref_dim_symbols_.a2167b1f39, now test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f)
+[0m04:12:18.292192 [debug] [Thread-2 (]: Began compiling node test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f
+[0m04:12:18.298802 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f"
+[0m04:12:18.299454 [debug] [Thread-2 (]: Began executing node test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f
+[0m04:12:18.302731 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f"
+[0m04:12:18.303971 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f"
+[0m04:12:18.304561 [debug] [Thread-2 (]: On test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select CITY_KEY as from_field
+    from PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+    where CITY_KEY is not null
+),
+
+parent as (
+    select CITY_KEY as to_field
+    from PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:18.587781 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.283 seconds
+[0m04:12:18.589937 [info ] [Thread-2 (]: 26 of 37 PASS relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_  [[32mPASS[0m in 0.30s]
+[0m04:12:18.590664 [debug] [Thread-2 (]: Finished running node test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f
+[0m04:12:18.591263 [debug] [Thread-2 (]: Began running node test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46
+[0m04:12:18.591949 [info ] [Thread-2 (]: 27 of 37 START test relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_  [RUN]
+[0m04:12:18.592652 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.relationships_fct_daily_weather_CITY_KEY__CITY_KEY__ref_dim_weather_cities_.07808f159f, now test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46)
+[0m04:12:18.593148 [debug] [Thread-2 (]: Began compiling node test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46
+[0m04:12:18.599651 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46"
+[0m04:12:18.600408 [debug] [Thread-2 (]: Began executing node test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46
+[0m04:12:18.605339 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46"
+[0m04:12:18.606632 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46"
+[0m04:12:18.607180 [debug] [Thread-2 (]: On test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+with child as (
+    select DATE_KEY as from_field
+    from PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+    where DATE_KEY is not null
+),
+
+parent as (
+    select DATE_KEY as to_field
+    from PROJECT_DB.MODELED.dim_date_ABRAHAMA
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:18.776443 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.169 seconds
+[0m04:12:18.778582 [info ] [Thread-2 (]: 27 of 37 PASS relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_  [[32mPASS[0m in 0.19s]
+[0m04:12:18.779298 [debug] [Thread-2 (]: Finished running node test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46
+[0m04:12:18.779843 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1
+[0m04:12:18.780431 [info ] [Thread-2 (]: 28 of 37 START test unique_dim_date_DATE_KEY ................................... [RUN]
+[0m04:12:18.780998 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.relationships_fct_daily_weather_DATE_KEY__DATE_KEY__ref_dim_date_.96fbfa0e46, now test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1)
+[0m04:12:18.781467 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1
+[0m04:12:18.788995 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1"
+[0m04:12:18.789697 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1
+[0m04:12:18.793120 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1"
+[0m04:12:18.794173 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1"
+[0m04:12:18.794664 [debug] [Thread-2 (]: On test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    DATE_KEY as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_date_ABRAHAMA
+where DATE_KEY is not null
+group by DATE_KEY
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:18.892320 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.097 seconds
+[0m04:12:18.894434 [info ] [Thread-2 (]: 28 of 37 PASS unique_dim_date_DATE_KEY ......................................... [[32mPASS[0m in 0.11s]
+[0m04:12:18.895130 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1
+[0m04:12:18.895671 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_date_FULL_DATE.46d9a68fed
+[0m04:12:18.896254 [info ] [Thread-2 (]: 29 of 37 START test unique_dim_date_FULL_DATE .................................. [RUN]
+[0m04:12:18.896836 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_date_DATE_KEY.8b5c2d5ae1, now test.itm327.unique_dim_date_FULL_DATE.46d9a68fed)
+[0m04:12:18.897294 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_date_FULL_DATE.46d9a68fed
+[0m04:12:18.902508 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_date_FULL_DATE.46d9a68fed"
+[0m04:12:18.903177 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_date_FULL_DATE.46d9a68fed
+[0m04:12:18.906722 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_date_FULL_DATE.46d9a68fed"
+[0m04:12:18.907825 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_date_FULL_DATE.46d9a68fed"
+[0m04:12:18.908378 [debug] [Thread-2 (]: On test.itm327.unique_dim_date_FULL_DATE.46d9a68fed: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_date_FULL_DATE.46d9a68fed"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    FULL_DATE as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_date_ABRAHAMA
+where FULL_DATE is not null
+group by FULL_DATE
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:18.997349 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.088 seconds
+[0m04:12:18.999446 [info ] [Thread-2 (]: 29 of 37 PASS unique_dim_date_FULL_DATE ........................................ [[32mPASS[0m in 0.10s]
+[0m04:12:19.000275 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_date_FULL_DATE.46d9a68fed
+[0m04:12:19.000849 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_news_ID.62e2d28932
+[0m04:12:19.001428 [info ] [Thread-2 (]: 30 of 37 START test unique_dim_news_ID ......................................... [RUN]
+[0m04:12:19.002017 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_date_FULL_DATE.46d9a68fed, now test.itm327.unique_dim_news_ID.62e2d28932)
+[0m04:12:19.002526 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_news_ID.62e2d28932
+[0m04:12:19.009335 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_news_ID.62e2d28932"
+[0m04:12:19.010034 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_news_ID.62e2d28932
+[0m04:12:19.013370 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_news_ID.62e2d28932"
+[0m04:12:19.014412 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_news_ID.62e2d28932"
+[0m04:12:19.014914 [debug] [Thread-2 (]: On test.itm327.unique_dim_news_ID.62e2d28932: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_news_ID.62e2d28932"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    ID as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+where ID is not null
+group by ID
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:19.217975 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.202 seconds
+[0m04:12:19.220173 [info ] [Thread-2 (]: 30 of 37 PASS unique_dim_news_ID ............................................... [[32mPASS[0m in 0.22s]
+[0m04:12:19.220906 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_news_ID.62e2d28932
+[0m04:12:19.221475 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_news_NEWS_KEY.a26386e87b
+[0m04:12:19.222088 [info ] [Thread-2 (]: 31 of 37 START test unique_dim_news_NEWS_KEY ................................... [RUN]
+[0m04:12:19.222718 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_news_ID.62e2d28932, now test.itm327.unique_dim_news_NEWS_KEY.a26386e87b)
+[0m04:12:19.223190 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_news_NEWS_KEY.a26386e87b
+[0m04:12:19.228629 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_news_NEWS_KEY.a26386e87b"
+[0m04:12:19.229335 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_news_NEWS_KEY.a26386e87b
+[0m04:12:19.232750 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_news_NEWS_KEY.a26386e87b"
+[0m04:12:19.233844 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_news_NEWS_KEY.a26386e87b"
+[0m04:12:19.234355 [debug] [Thread-2 (]: On test.itm327.unique_dim_news_NEWS_KEY.a26386e87b: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_news_NEWS_KEY.a26386e87b"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    NEWS_KEY as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_news_ABRAHAMA
+where NEWS_KEY is not null
+group by NEWS_KEY
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:19.330972 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.096 seconds
+[0m04:12:19.333202 [info ] [Thread-2 (]: 31 of 37 PASS unique_dim_news_NEWS_KEY ......................................... [[32mPASS[0m in 0.11s]
+[0m04:12:19.333916 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_news_NEWS_KEY.a26386e87b
+[0m04:12:19.334454 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_symbols_SYMBOL.4f073c806c
+[0m04:12:19.335020 [info ] [Thread-2 (]: 32 of 37 START test unique_dim_symbols_SYMBOL .................................. [RUN]
+[0m04:12:19.335622 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_news_NEWS_KEY.a26386e87b, now test.itm327.unique_dim_symbols_SYMBOL.4f073c806c)
+[0m04:12:19.336136 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_symbols_SYMBOL.4f073c806c
+[0m04:12:19.342768 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_symbols_SYMBOL.4f073c806c"
+[0m04:12:19.343420 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_symbols_SYMBOL.4f073c806c
+[0m04:12:19.346695 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_symbols_SYMBOL.4f073c806c"
+[0m04:12:19.347740 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_symbols_SYMBOL.4f073c806c"
+[0m04:12:19.348304 [debug] [Thread-2 (]: On test.itm327.unique_dim_symbols_SYMBOL.4f073c806c: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_symbols_SYMBOL.4f073c806c"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    SYMBOL as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
+where SYMBOL is not null
+group by SYMBOL
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:19.440883 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.092 seconds
+[0m04:12:19.443033 [info ] [Thread-2 (]: 32 of 37 PASS unique_dim_symbols_SYMBOL ........................................ [[32mPASS[0m in 0.11s]
+[0m04:12:19.443768 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_symbols_SYMBOL.4f073c806c
+[0m04:12:19.444414 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1
+[0m04:12:19.444983 [info ] [Thread-2 (]: 33 of 37 START test unique_dim_symbols_SYMBOL_KEY .............................. [RUN]
+[0m04:12:19.445563 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_symbols_SYMBOL.4f073c806c, now test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1)
+[0m04:12:19.446038 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1
+[0m04:12:19.451407 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1"
+[0m04:12:19.452127 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1
+[0m04:12:19.455455 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1"
+[0m04:12:19.456589 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1"
+[0m04:12:19.457081 [debug] [Thread-2 (]: On test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    SYMBOL_KEY as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_symbols_ABRAHAMA
+where SYMBOL_KEY is not null
+group by SYMBOL_KEY
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:19.548150 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.090 seconds
+[0m04:12:19.550273 [info ] [Thread-2 (]: 33 of 37 PASS unique_dim_symbols_SYMBOL_KEY .................................... [[32mPASS[0m in 0.10s]
+[0m04:12:19.551005 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1
+[0m04:12:19.551568 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4
+[0m04:12:19.552206 [info ] [Thread-2 (]: 34 of 37 START test unique_dim_weather_cities_CITY ............................. [RUN]
+[0m04:12:19.552778 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_symbols_SYMBOL_KEY.1949c088b1, now test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4)
+[0m04:12:19.553234 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4
+[0m04:12:19.558645 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4"
+[0m04:12:19.559384 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4
+[0m04:12:19.564368 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4"
+[0m04:12:19.565481 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4"
+[0m04:12:19.566061 [debug] [Thread-2 (]: On test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    CITY as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA
+where CITY is not null
+group by CITY
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:19.656716 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.090 seconds
+[0m04:12:19.658698 [info ] [Thread-2 (]: 34 of 37 PASS unique_dim_weather_cities_CITY ................................... [[32mPASS[0m in 0.11s]
+[0m04:12:19.659430 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4
+[0m04:12:19.659987 [debug] [Thread-2 (]: Began running node test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50
+[0m04:12:19.660628 [info ] [Thread-2 (]: 35 of 37 START test unique_dim_weather_cities_CITY_KEY ......................... [RUN]
+[0m04:12:19.661210 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_weather_cities_CITY.0cb422cdf4, now test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50)
+[0m04:12:19.661699 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50
+[0m04:12:19.666886 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50"
+[0m04:12:19.667531 [debug] [Thread-2 (]: Began executing node test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50
+[0m04:12:19.670850 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50"
+[0m04:12:19.671908 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50"
+[0m04:12:19.672499 [debug] [Thread-2 (]: On test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    CITY_KEY as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.dim_weather_cities_ABRAHAMA
+where CITY_KEY is not null
+group by CITY_KEY
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:19.767076 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.094 seconds
+[0m04:12:19.769149 [info ] [Thread-2 (]: 35 of 37 PASS unique_dim_weather_cities_CITY_KEY ............................... [[32mPASS[0m in 0.11s]
+[0m04:12:19.769857 [debug] [Thread-2 (]: Finished running node test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50
+[0m04:12:19.770426 [debug] [Thread-2 (]: Began running node test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694
+[0m04:12:19.770977 [info ] [Thread-2 (]: 36 of 37 START test unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY ................ [RUN]
+[0m04:12:19.771580 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_dim_weather_cities_CITY_KEY.60e55b6d50, now test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694)
+[0m04:12:19.772128 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694
+[0m04:12:19.777337 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694"
+[0m04:12:19.777997 [debug] [Thread-2 (]: Began executing node test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694
+[0m04:12:19.781311 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694"
+[0m04:12:19.782461 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694"
+[0m04:12:19.782963 [debug] [Thread-2 (]: On test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    SYMBOL_KEY || '|' || DATE_KEY as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA
+where SYMBOL_KEY || '|' || DATE_KEY is not null
+group by SYMBOL_KEY || '|' || DATE_KEY
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:19.896882 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.113 seconds
+[0m04:12:19.898968 [info ] [Thread-2 (]: 36 of 37 PASS unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY ...................... [[32mPASS[0m in 0.13s]
+[0m04:12:19.899687 [debug] [Thread-2 (]: Finished running node test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694
+[0m04:12:19.900341 [debug] [Thread-2 (]: Began running node test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f
+[0m04:12:19.900932 [info ] [Thread-2 (]: 37 of 37 START test unique_fct_daily_weather_CITY_KEY_DATE_KEY ................. [RUN]
+[0m04:12:19.901499 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.itm327.unique_fct_daily_stocks_SYMBOL_KEY_DATE_KEY.4fd9b8d694, now test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f)
+[0m04:12:19.901974 [debug] [Thread-2 (]: Began compiling node test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f
+[0m04:12:19.968778 [debug] [Thread-2 (]: Writing injected SQL for node "test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f"
+[0m04:12:19.969561 [debug] [Thread-2 (]: Began executing node test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f
+[0m04:12:19.972881 [debug] [Thread-2 (]: Writing runtime sql for node "test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f"
+[0m04:12:19.974105 [debug] [Thread-2 (]: Using snowflake connection "test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f"
+[0m04:12:19.974651 [debug] [Thread-2 (]: On test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f: /* {"app": "dbt", "dbt_version": "1.9.4", "profile_name": "itm327", "target_name": "prod", "node_id": "test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f"} */
+select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+    
+
+select
+    CITY_KEY || '|' || DATE_KEY as unique_field,
+    count(*) as n_records
+
+from PROJECT_DB.MODELED.fct_daily_weather_ABRAHAMA
+where CITY_KEY || '|' || DATE_KEY is not null
+group by CITY_KEY || '|' || DATE_KEY
+having count(*) > 1
+
+
+
+      
+    ) dbt_internal_test
+[0m04:12:20.086353 [debug] [Thread-2 (]: SQL status: SUCCESS 1 in 0.111 seconds
+[0m04:12:20.088381 [info ] [Thread-2 (]: 37 of 37 PASS unique_fct_daily_weather_CITY_KEY_DATE_KEY ....................... [[32mPASS[0m in 0.19s]
+[0m04:12:20.089101 [debug] [Thread-2 (]: Finished running node test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f
+[0m04:12:20.091439 [debug] [Dummy-1   ]: Connection 'master' was properly closed.
+[0m04:12:20.092137 [debug] [Dummy-1   ]: Connection 'test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f' was left open.
+[0m04:12:20.092881 [debug] [Dummy-1   ]: On test.itm327.unique_fct_daily_weather_CITY_KEY_DATE_KEY.17f673e04f: Close
+[0m04:12:20.093447 [info ] [Dummy-1   ]: 
+[0m04:12:20.093950 [info ] [Dummy-1   ]: Finished running 37 data tests in 0 hours 0 minutes and 7.93 seconds (7.93s).
+[0m04:12:20.098505 [debug] [Dummy-1   ]: Command end result
+[0m04:12:20.132717 [debug] [Dummy-1   ]: Wrote artifact WritableManifest to /tmp/dbt/target/manifest.json
+[0m04:12:20.134454 [debug] [Dummy-1   ]: Wrote artifact SemanticManifest to /tmp/dbt/target/semantic_manifest.json
+[0m04:12:20.142489 [debug] [Dummy-1   ]: Wrote artifact RunExecutionResult to /tmp/dbt/target/run_results.json
+[0m04:12:20.142953 [info ] [Dummy-1   ]: 
+[0m04:12:20.143487 [info ] [Dummy-1   ]: [32mCompleted successfully[0m
+[0m04:12:20.143956 [info ] [Dummy-1   ]: 
+[0m04:12:20.144483 [info ] [Dummy-1   ]: Done. PASS=37 WARN=0 ERROR=0 SKIP=0 TOTAL=37
+[0m04:12:20.146091 [debug] [Dummy-1   ]: Resource report: {"command_name": "test", "command_success": true, "command_wall_clock_time": 9.378, "process_in_blocks": "0", "process_kernel_time": 0.85, "process_mem_max_rss": "450280", "process_out_blocks": "0", "process_user_time": 4.73}
+[0m04:12:20.146667 [debug] [Dummy-1   ]: Command `cli test` succeeded at 04:12:20.146439 after 9.38 seconds
+[0m04:12:20.147159 [debug] [Dummy-1   ]: Flushing usage events
