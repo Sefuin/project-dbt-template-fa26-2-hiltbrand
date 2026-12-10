@@ -43,20 +43,27 @@
 -- ============================================================
 
 -- TODO: Write your CTEs and SELECT statement below
-WITH news_by_day AS (
+WITH news_by_day as (
     SELECT
-        symbol,
+        symbol_key,
         date_key,
         COUNT(*) AS news_article_count,
         LISTAGG(headline, ' | ')
             WITHIN GROUP (ORDER BY published_at) AS headlines
+
     FROM {{ ref('dim_news') }}
+
+    -- Do not count the synthetic Unknown dimension row as an article
+    WHERE news_key <> 0
+
     GROUP BY
-        symbol,
+        symbol_key,
         date_key
 )
 
 SELECT
+    f.symbol_key,
+    f.date_key,
     f.symbol,
     f.trade_date,
     f.open,
@@ -85,8 +92,8 @@ SELECT
 FROM {{ ref('fct_daily_stocks') }} AS f
 
 LEFT JOIN news_by_day AS n
-    ON f.symbol = n.symbol
-    AND f.trade_date = n.date_key
+    on f.symbol_key = n.symbol_key
+    AND f.date_key = n.date_key
 
 LEFT JOIN {{ ref('dim_symbols') }} AS s
-    ON f.symbol = s.symbol
+    ON f.symbol_key = s.symbol_key

@@ -5,7 +5,7 @@
 
 
 select ID
-from PROJECT_DB.STAGING.raw_news_ABRAHAMA
+from PROJECT_DB.MODELED.raw_news_ABRAHAMA
 where ID is null
 
 

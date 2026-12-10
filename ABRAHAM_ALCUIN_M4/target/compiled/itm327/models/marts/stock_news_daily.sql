@@ -43,4 +43,57 @@
 -- ============================================================
 
 -- TODO: Write your CTEs and SELECT statement below
-select 1 as placeholder  -- placeholder so the template compiles; DELETE this line when you write your own SELECT
+WITH news_by_day as (
+    SELECT
+        symbol_key,
+        date_key,
+        COUNT(*) AS news_article_count,
+        LISTAGG(headline, ' | ')
+            WITHIN GROUP (ORDER BY published_at) AS headlines
+
+    FROM PROJECT_DB.MODELED.dim_news_ABRAHAMA
+
+    -- Do not count the synthetic Unknown dimension row as an article
+    WHERE news_key <> 0
+
+    GROUP BY
+        symbol_key,
+        date_key
+)
+
+SELECT
+    f.symbol_key,
+    f.date_key,
+    f.symbol,
+    f.trade_date,
+    f.open,
+    f.high,
+    f.low,
+    f.close,
+    f.volume,
+    f.daily_range,
+    f.daily_change,
+    f.pct_change,
+    f.direction,
+
+    COALESCE(n.news_article_count, 0) AS news_article_count,
+    n.headlines,
+
+    s.all_time_high,
+    s.all_time_low,
+    s.avg_close_price,
+
+    ROUND(
+        ((f.close - s.all_time_high) /
+            NULLIF(s.all_time_high, 0)) * 100,
+        4
+    ) AS pct_from_ath
+
+FROM PROJECT_DB.MODELED.fct_daily_stocks_ABRAHAMA AS f
+
+LEFT JOIN news_by_day AS n
+    on f.symbol_key = n.symbol_key
+    AND f.date_key = n.date_key
+
+LEFT JOIN PROJECT_DB.MODELED.dim_symbols_ABRAHAMA AS s
+    ON f.symbol_key = s.symbol_key
