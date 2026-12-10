@@ -36,27 +36,36 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select
-    symbol, 
-    trade_date,
-    open, 
-    high, 
-    low, 
-    close, 
-    volume, 
+SELECT
+    COALESCE(s.symbol_key, 0) AS symbol_key,
+    COALESCE(d.date_key, 0) AS date_key,
 
-    high - low as daily_range,
-    close - open as daily_change, 
+    r.symbol,
+    r.trade_date,
+    r.open,
+    r.high,
+    r.low,
+    r.close,
+    r.volume,
 
-    round (
-    ((close - open)/ nullif(open, 0))* 100,
-    4
-    ) as pct_change,
+    r.high - r.low AS daily_range,
+    r.close - r.open AS daily_change,
 
-    case
-        when close > open then 'UP'
-        when close < open then 'DOWN'
-        else 'FLAT'
-    end as direction
+    ROUND(
+        ((r.close - r.open) / NULLIF(r.open, 0)) * 100,
+        4
+    ) AS pct_change,
 
-from {{ ref('raw_stocks') }}
+    CASE
+        WHEN r.close > r.open THEN 'UP'
+        WHEN r.close < r.open THEN 'DOWN'
+        ELSE 'FLAT'
+    END AS direction
+
+FROM {{ ref('raw_stocks') }} AS r
+
+LEFT JOIN {{ ref('dim_symbols') }} AS s
+    ON r.symbol = s.symbol
+
+LEFT JOIN {{ ref('dim_date') }} AS d
+    ON r.trade_date = d.full_date

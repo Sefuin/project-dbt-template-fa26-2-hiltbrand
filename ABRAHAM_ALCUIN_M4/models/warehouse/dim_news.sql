@@ -48,15 +48,75 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
+WITH standardized_news AS(
+    SELECT 
+        id,
+        TRIM(UPPER(related)) AS symbol, 
+        datetime::DATE as published_date,
+        datetime::TIMESTAMP_LTZ AS published_at,
+        headline,
+        category,
+        source,
+        summary,
+        url 
+
+    FROM {{ ref('raw_news') }}
+),
+
+numbered_news AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY n.id) AS news_key,
+        COALESCE(s.symbol_key, 0) AS symbol_key,
+        COALESCE(d.date_key, 0) AS date_key,
+
+        n.id,
+        n.symbol,
+        n.published_date,
+        n.published_at,
+        n.headline,
+        n.category,
+        n.source,
+        n.summary,
+        n.url
+
+    FROM standardized_news as n
+
+    LEFT JOIN {{ ref('dim_symbols') }} AS s
+        ON n.symbol = s.symbol
+
+    LEFT JOIN {{ ref('dim_date') }} AS d
+        ON n.published_date = d.full_date
+)
+
 select
+    0 as            news_key,
+    0 AS            symbol_key, 
+    0 AS            date_key, 
+    'Unknown' AS    id,
+    'Unknown' AS    symbol,
+    '1900-01-01'::DATE AS published_date,
+    '1900-01-01'::TIMESTAMP_LTZ AS published_at,
+    'Unknown' AS    headline,
+    'Unknown' AS    category,
+    'Unknown' AS    source,
+    'Unknown' AS    summary,
+    'Unknown' AS    url
+
+UNION ALL
+
+SELECT
+    news_key,
+    symbol_key,
+    date_key,
     id,
-    trim(upper(related)) as symbol,
-    datetime::date as date_key,
-    datetime::timestamp_ltz as published_at,
+    symbol,
+    published_date,
+    published_at,
     headline,
     category,
     source,
-    summary,
+    summary, 
     url
 
-from {{ ref('raw_news') }}
+FROM numbered_news
+    

@@ -44,7 +44,8 @@
 -- ============================================================
 
 -- TODO: Write your SELECT statement below
-select
+With city_stats AS(
+SELECT
     city, 
     min(date) as first_observation_date,
     max(date) as last_observation_date,
@@ -58,6 +59,54 @@ select
     min(min_temp) as coldest_day_temp,
     max(precip) as wettest_day_precip
 
-from PROJECT_DB.MODELED.raw_weather_ABRAHAMA
+FROM PROJECT_DB.MODELED.raw_weather_ABRAHAMA
+   GROUP BY city
+),
 
-   group by city
+numbered_cities AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY city) AS city_key,
+        city,
+        first_observation_date,
+        last_observation_date,
+        total_observation_days,
+        avg_max_temp,
+        avg_min_temp,
+        avg_daily_precip,
+        avg_max_wind,
+        hottest_day_temp,
+        coldest_day_temp,
+        wettest_day_precip
+    FROM city_stats
+)
+
+SELECT
+    0                       AS city_key,
+    'Unknown'               AS city,
+    '1900-01-01'::DATE      AS first_observation_date,
+    '1900-01-01'::DATE      AS last_observation_date,
+    0                       AS total_observation_days,
+    0                       AS avg_max_temp,
+    0                       AS avg_min_temp,
+    0                       as avg_daily_precip,
+    0                       AS avg_max_wind,
+    0                       AS hottest_day_temp,
+    0                       AS coldest_day_temp,
+    0                       AS wettest_day_precip
+
+UNION ALL
+
+select
+    city_key,
+    city,
+    first_observation_date,
+    last_observation_date,
+    total_observation_days,
+    avg_max_temp,
+    avg_min_temp,
+    avg_daily_precip,
+    avg_max_wind,
+    hottest_day_temp,
+    coldest_day_temp,
+    wettest_day_precip
+FROM numbered_cities
