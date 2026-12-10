@@ -74,9 +74,96 @@ from snowflake.snowpark.functions import sum as sum_, when, lit
 
 def model(dbt, session):
     # TODO: Reference your warehouse models via dbt.ref()
+    stocks_df = dbt.ref("fct_daily_stocks")
+    news_df = dbt.ref("dim_news")
+
     # TODO: Compute derived columns before aggregation
+    stocks_with_flags_df = (
+        stocks_df
+        .with_column(
+            "UP_FLAG",
+            when(
+                col("DAILY_CHANGE") > lit(0),
+                lit(1)
+            ).otherwise(lit(0))
+        )
+        .with_column(
+            "DOWN_FLAG",
+            when(
+                col("DAILY_CHANGE") < lit(0),
+                lit(1)
+            ).otherwise(lit(0))
+        )
+    )
+
     # TODO: Aggregate per symbol using .groupBy().agg()
+    stock_metrics_df = (
+        stocks_with_flags_df
+        .groupBy("SYMBOL")
+        .agg(
+            count(col("TRADE_DATE")).alias("TRADING_DAYS"),
+            min_(col("TRADE_DATE")).alias("FIRST_TRADE_DATE"),
+            max_(col("TRADE_DATE")).alias("LAST_TRADE_DATE"),
+
+            max_(col("HIGH")).alias("PERIOD_HIGH"),
+            min_(col("LOW")).alias("PERIOD_LOW"),
+            avg(col("CLOSE")).alias("AVG_CLOSE"),
+
+            avg(col("VOLUME")).alias("AVG_DAILY_VOLUME"),
+            sum_(col("VOLUME")).alias("TOTAL_VOLUME"),
+
+            avg(col("DAILY_RANGE")).alias("AVG_DAILY_RANGE"),
+            stddev(col("PCT_CHANGE")).alias("RETURN_VOLATILITY"),
+            avg(col("PCT_CHANGE")).alias("AVG_DAILY_RETURN_PCT"),
+
+            sum_(col("UP_FLAG")).alias("UP_DAYS"),
+            sum_(col("DOWN_FLAG")).alias("DOWN_DAYS")
+        )
+    )
+
     # TODO: Join Cortex sentiment scores via session.sql()
+    news_df.create_or_replace_temp_view("NEWS_FOR_SENTIMENT")
+
+    sentiment_df = session.sql(
+        """
+        WITH headlines_by_symbol AS (
+            SELECT
+                SYMBOL,
+                LISTAGG(HEADLINE, ' | ')
+                    WITHIN GROUP (ORDER BY PUBLISHED_AT) AS HEADLINES
+            FROM NEWS_FOR_SENTIMENT
+            GROUP BY SYMBOL
+        )
+
+        SELECT
+            SYMBOL,
+            SNOWFLAKE.CORTEX.SENTIMENT(HEADLINES)
+                AS SENTIMENT_SCORE
+        FROM headlines_by_symbol
+        """
+    )
+
+    final_df = stock_metrics_df.join(
+        sentiment_df,
+        on=["SYMBOL"],
+        how="left"
+    )
+
     # TODO: Return the final Snowpark DataFrame
-    # Placeholder so the template compiles; REPLACE this return with your own DataFrame.
-    return session.sql("select 1 as placeholder")
+    return final_df.select(
+        col("SYMBOL"),
+        col("TRADING_DAYS"),
+        col("FIRST_TRADE_DATE"),
+        col("LAST_TRADE_DATE"),
+        col("PERIOD_HIGH"),
+        col("PERIOD_LOW"),
+        col("AVG_CLOSE"),
+        col("AVG_DAILY_VOLUME"),
+        col("TOTAL_VOLUME"),
+        col("AVG_DAILY_RANGE"),
+        col("RETURN_VOLATILITY"),
+        col("AVG_DAILY_RETURN_PCT"),
+        col("UP_DAYS"),
+        col("DOWN_DAYS"),
+        col("SENTIMENT_SCORE")
+    )
